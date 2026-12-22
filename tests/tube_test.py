@@ -15,11 +15,15 @@ img = tmp/'s.dat'
 with ADFS.create_file(img, capacity='10MB', title='T') as a: a.path('$.PRE').write_bytes(data)
 
 targs = host.tube_args() if pan == 'stock' else host.tube_args('rom='+pan)
-args = ['--acorn-scsi','--scsi-hdd',f'0:{img}','--sideways',f'slot=11:type=rom:image={ROOT}/roms/acorn-adfs_{ver.replace(".","_")}.rom'] + host.host_args() + targs
+# ADFS_VERSION picks the machine too: 1.30 and 1.40 a Model B+, 1.50 a Master with MOS 3.20, 2.03 a Master with MOS 3.50.
+model = 'model-b-plus' if ver in ('1.30', '1.40') else 'master-128'
+if model == 'master-128': machine = ['--preset', 'master-128-mos-3-50'] if ver == '2.03' else []
+else: machine = ['--sideways', f'slot=11:type=rom:image={ROOT}/roms/acorn-adfs_{ver.replace(".","_")}.rom'] + host.host_args()
+args = os.environ.get('BEEBIUM_ARGS', '').split() + machine + ['--acorn-scsi','--scsi-hdd',f'0:{img}'] + targs
 def cmd(b, s, secs=20):
     b.keyboard.type(s+'\n')
     return b.run_until_or_timeout(lambda: (lambda l: len(l) > 1 and l[-1] == '*' and l[-2] == '*'+s)(text(b)), emulated_seconds=secs)
-with host.launch(args) as b:
+with host.launch(args, variant=model) as b:
     assert b.run_until_or_timeout(lambda: any('Pandora' in l for l in text(b)), emulated_seconds=30), text(b)
     b.run_until_or_timeout(lambda: False, emulated_seconds=1)
     c = b.connect_coprocessor(); ram = c.memory.region('ram')

@@ -1,10 +1,18 @@
 # Pandora ADFS fix
 
-A patched Pandora 2.00 ROM that lets Acorn's 32016 second processor, and Panos, use an ordinary ADFS 1.30 hard disc without ADFS being slowed down.
+A patched Pandora 2.00 ROM that lets Acorn's 32016 second processor, and Panos, use a hard disc with an ordinary ADFS, without ADFS being slowed down.
 
 > **Tested only in the [Beebium](https://github.com/rob-smallshire/beebium) emulator, not yet on a real board.** Keep your original EPROMs, and try it on a disc you can afford to lose.
 
 Acorn's answer was ADFS 1.40, which adds delays to every hard disc transfer. This changes the slow code in Pandora instead. [How it works, and what is still uncertain](docs/pandora-adfs-fix.md).
+
+| Machine | ADFS | Original Pandora | Patched |
+|---|---|---|---|
+| Model B+ | 1.30 | fails | works |
+| Master 128, MOS 3.20 | 1.50 | fails, sometimes silently | works |
+| Master 128, MOS 3.50 | 2.03 | fails | works |
+
+These are for Acorn's 6 MHz board. In emulation, a 32016 at 8 or 10 MHz keeps up without the patch.
 
 ## The ROM
 

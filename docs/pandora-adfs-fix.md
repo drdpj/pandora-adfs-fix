@@ -1,6 +1,6 @@
 # Making the 32016 work with an unslowed ADFS
 
-**A patched Pandora ROM works with ADFS 1.30 in the Beebium emulator. It has not been run on real hardware.** Panos itself is unchanged.
+**A patched Pandora ROM works with ADFS 1.30, and with the ADFS in the Master's MOS 3.20 and 3.50, in the Beebium emulator. It has not been run on real hardware.** Panos itself is unchanged.
 
 ## Cause
 
@@ -12,6 +12,17 @@ ADFS does not wait for the 32016 between bytes, and Pandora 2.00 on a 6 MHz boar
 | Load, last part-sector (type 1) | 26 | 29 |
 | OSGBPB write, part-sector (type 0) | 29.5 | 30 |
 | Load, whole sectors (type 7) | 10 | 9 or less: already works |
+
+ADFS 1.50 (MOS 3.20) and 2.03 (MOS 3.50) have the same loops as 1.30, without delays, so a Master has the same problem.
+
+## A faster 32016 does not need this
+
+In the emulator, the original Pandora also passed every test at 10 MHz, and the file and OSGBPB tests at 8 MHz. This agrees with the estimate in the ns32k-probe findings. The patch is for 6 MHz boards, and does no harm at the higher speeds.
+
+This does not show that a real board can be run at 10 MHz:
+
+- The emulation keeps the 6 MHz board's timing in clocks. Real memory or a real Tube chip may need extra wait states.
+- On some revisions of the NS32016, [an address from H'FFFF80 up may reach the bus wrong at 10 MHz](https://rob-smallshire.github.io/ns32000-guide/chips/errata/). The Tube is at H'FFFFF0.
 
 ## Changes to Pandora
 

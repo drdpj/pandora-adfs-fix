@@ -38,11 +38,22 @@ python patch/build.py "$ORIG" out.rom
 | `python tests/panos_test.py 1.30 stock` | The same with the original | `DID NOT START` |
 | `python tests/margin.py $ORIG` | Tests variants with delays and moved code | See [RESULTS.md](tests/RESULTS.md) |
 
-- The first argument is the ADFS version, 1.30 or 1.40. The last number is hexadecimal: a file size, or a piece size.
+- The first argument is the ADFS version, which also picks the machine: 1.30 and 1.40 a Model B+, 1.50 a Master with MOS 3.20, 2.03 a Master with MOS 3.50. Expect the same results from 1.50 and 2.03 as from 1.30, except that the original ROM's save on 1.50 may finish and leave a corrupt file.
+- `margin.py` uses ADFS 1.30. Set `ADFS_VERSION` to change it.
+- The last number is hexadecimal: a file size, or a piece size.
 - `tube_test.py` takes a random seed as an optional fourth argument.
 - Each test takes up to about two minutes. Five at once was fine on 12 processor threads. `margin.py` takes several minutes: name variants to run fewer.
 - The scripts report results as text. Only `panos_test.py` sets an exit status. Read the output.
 - Tests work on temporary discs, never on the clone's disc image.
+
+## Other clock speeds
+
+```
+python tests/set_clock.py 10 /full/path/clk10
+export BEEBIUM_ARGS="--extension-dir /full/path/clk10"
+```
+
+This makes a changed copy of Beebium's 32016 plugin and prints a measured speed, which must be 10/6 of the figure for 6. The other tests then use it. The path must have no spaces. It works only with the Windows plugin of version 0.28.1. Unset `BEEBIUM_ARGS` to go back to 6 MHz.
 
 ## If you change the patch
 

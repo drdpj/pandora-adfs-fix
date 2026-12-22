@@ -1,4 +1,4 @@
-"""How much timing margin does the patch have? Builds variants of patch/build.py and tests each on ADFS 1.30.
+"""How much timing margin does the patch have? Builds variants of patch/build.py and tests each on ADFS 1.30, or the version in ADFS_VERSION.
 
 usage: margin.py PANDORA_2_00.rom [VARIANT ...]     no names: every variant
 
@@ -8,7 +8,7 @@ usage: margin.py PANDORA_2_00.rom [VARIANT ...]     no names: every variant
   lprdsb-nopK  rejected handler: address in SB's descriptor, frame dropped with LPRD SP
   save-nopK    K extra NOPs a byte in the 256-byte save loop
 """
-import concurrent.futures as cf, pathlib, subprocess, sys, tempfile
+import concurrent.futures as cf, os, pathlib, subprocess, sys, tempfile
 H = pathlib.Path(__file__).resolve().parent; SRC = (H.parent/'patch/build.py').read_text(encoding='utf8')
 TAIL = '        ADDQD 1, R1\n        ADJSPB -8\n'
 def variant(name):
@@ -26,7 +26,7 @@ ALL = [f'final-nop{k}' for k in (0, 2, 4, 8)] + [f'final-align{k}' for k in (1, 
 def test(name):
     d = pathlib.Path(tempfile.mkdtemp()); (d/'build.py').write_text(variant(name), encoding='utf8'); rom = d/f'{name}.rom'
     subprocess.run([sys.executable, str(d/'build.py'), sys.argv[1], str(rom)], check=True, capture_output=True)
-    out = [subprocess.run([sys.executable, str(H/t), '1.30', str(rom), n], capture_output=True, text=True) for t, n in (('tube_test.py', '1FF'), ('gbpb_test.py', '4D'))]
+    out = [subprocess.run([sys.executable, str(H/t), os.environ.get('ADFS_VERSION', '1.30'), str(rom), n], capture_output=True, text=True) for t, n in (('tube_test.py', '1FF'), ('gbpb_test.py', '4D'))]
     return name, ''.join(o.stdout or o.stderr[-400:] for o in out)
 if __name__ == '__main__':
     with cf.ThreadPoolExecutor(5) as pool:
