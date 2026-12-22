@@ -26,12 +26,89 @@ This does not show that a real board can be run at 10 MHz:
 
 ## Changes to Pandora
 
-New code goes in empty space from F01000, reached by two patched branches at F00500 and F004EE.
+### How a transfer works
 
-- **Type 6:** 256 unrolled copies of the send, each fetching the next byte in advance.
-- **Types 0 and 1:** each byte is moved by an NMI handler. The original ends with `RETT`, which takes about 61 clocks. The new one discards its stack frame with `ADJSPB` and waits for the next NMI. It leaves when R4 or R1 needs attention.
+1. ADFS tells Pandora, through Tube register 4, the type of transfer and the address. Pandora's interrupt routine at F00490 reads them.
+2. ADFS then passes the data through register 3, one byte at a time. It never checks that the 32016 is ready: it counts on a fixed time a byte.
+3. For whole sectors (types 6 and 7), Pandora stays in a loop and polls the status of register 3.
+4. For single bytes (types 0 and 1), the Tube interrupts the 32016 with an NMI for each byte.
 
-An NMI has to wait for the instruction in progress, so nothing slow may run between bytes. A first version used `LPRD SP` (42 clocks). It passed the ordinary tests, but lost bytes when the code was delayed slightly. `ADJSPB` takes 10.
+If Pandora is late, ADFS reads a byte that isn't there yet, or writes over one that has not been taken. From then on the two sides disagree about how many bytes have passed. That gives the two symptoms: wrong data, or a hang while one side waits for a byte that never comes.
+
+At 6 MHz one clock is a sixth of a microsecond, so ADFS allows 60 clocks a byte for type 6 and 156 for type 1.
+
+### What is changed
+
+Only two instructions in the original code are changed. Both are branches to new code, which fills 2,970 bytes of empty ROM from F01000.
+
+| Address | Was | Now |
+|---|---|---|
+| F00500 | the start of the type 6 loop | `BR` to `save6` |
+| F004EE | `BR` to the common ending | `BR` to `load1`, which handles types 0 and 1 and sends the other types to the common ending as before |
+
+The full source is [patch.s](../patch/patch.s), written by [build.py](../patch/build.py).
+
+### Type 6: saving whole sectors
+
+The original loop does this for each pair of bytes:
+
+- Wait until register 3 has room, fetch a byte from memory, send it. Do the same for the second byte.
+- Add 2 to the address, compare it with the end, and branch back.
+
+Two things make it slow. The byte is fetched *after* the Tube is ready, while ADFS is already counting. And every second byte also pays for the addition, comparison and branch. It needs 11.5 µs a byte, and ADFS allows 10.
+
+The new code changes both:
+
+- **The next byte is fetched early.** It is already in R2 when the Tube becomes ready, so sending it is one short instruction. The slow memory access happens while waiting for the Tube.
+- **There is no loop.** The code for one byte is repeated 256 times, so there is no counting or branching back. That is why the patch is so long.
+
+```
+s1:     CMPQB 0, @-8         ; register 3 status
+        BLT s1               ; wait for room
+        MOVB R2, @-6         ; send the byte that is ready
+        MOVB -62(R1), R2     ; fetch the next one
+```
+
+R1 and R0 point to the middle of each half of the block, so that every offset fits in one byte and all the copies are equally short. At the end the code restores R2 and R3 and rejoins the original at F00520, which sends the final padding byte.
+
+### Types 0 and 1: single bytes
+
+These carry the last part-sector of a file, and OSGBPB transfers that are not whole sectors.
+
+In the original, Pandora goes back to the user's program, and each byte causes an NMI. The handler moves the byte, adds 1 to an address kept in memory, and returns with `RETT`. The interrupt and `RETT` cost far more than moving the byte: `RETT` alone takes about 61 clocks, or 10 µs. A byte needs 29 µs for type 1, and ADFS allows 26.
+
+The new code never returns between bytes:
+
+```
+l1nmi:  MOVB @-6, 0(R1)      ; take the byte
+        ADDQD 1, R1          ; next address
+        ADJSPB -8            ; throw away the interrupt's stack frame
+l1wait: CMPQB 0, @-4         ; does register 4 want attention?
+        BGT l1end
+        CMPQB 0, @-16        ; does register 1?
+        BLE l1wait           ; no: wait for the next NMI
+```
+
+- **Pandora waits instead of going back to the user's program.** When an NMI arrives, the 32016 enters the handler at `l1nmi`.
+- **`ADJSPB` replaces `RETT`.** The interrupt put 8 bytes on the stack to return with. The code does not need to return, so it drops them, in 10 clocks instead of about 61. The 32016 accepts another NMI without a `RETT` first.
+- **The address is in R1,** not in memory, which saves two memory accesses a byte.
+- **It leaves when the host signals through register 4 or register 1,** which is how it learns that the transfer is over. Other Tube traffic is therefore not held up.
+
+At the end it saves the address, puts back the original handler, restores the module and stack registers that the NMIs changed, and rejoins the original at F00575. Any later byte is handled as in the original.
+
+Type 0 is the same with the `MOVB` reversed.
+
+### A mistake worth knowing about
+
+An NMI has to wait for the instruction in progress, so nothing slow may run between bytes. A first version reset the stack with `LPRD SP`, which takes 42 clocks. It passed the ordinary tests, but lost bytes when the code was delayed slightly: it had worked only by lucky timing. That is why [margin.py](../tests/margin.py) exists. It adds small delays to the patch, and the final version passes with them.
+
+### What stays the same
+
+- Type 7, loading whole sectors, was already fast enough.
+- Types 2 and 3, which move two bytes at a time, are untouched. They have not been tested.
+- The commands, the system calls and the memory layout are untouched.
+
+There is one difference in behaviour: for types 0 and 1, the user's program is now held up until the transfer ends, where before it ran between bytes.
 
 ## Results
 
