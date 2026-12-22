@@ -1,0 +1,1605 @@
+; patch.s, assembled by build.py
+                                     1          .org H'F01000
+F01000  D7 15                        2  save6:  MOVD R2, TOS
+F01002  D7 1D                        3          MOVD R3, TOS
+F01004  67 48 80 40                  4          ADDR 64(R1), R1
+F01008  27 48 80 80                  5          ADDR 128(R1), R0
+F0100C  94 48 40                     6          MOVB -64(R1), R2
+F0100F  1C A8 7C                     7  s6sync: CMPQB 0, @-4
+F01012  CA 7D                        8          BLT s6sync
+F01014  1C A8 7E                     9          CMPQB 0, @-2
+F01017                              10  s0:
+F01017  1C A8 78                    11          CMPQB 0, @-8
+F0101A  CA 7D                       12          BLT s0
+F0101C  54 15 7A                    13          MOVB R2, @-6
+F0101F  94 48 41                    14          MOVB -63(R1), R2
+F01022                              15  s1:
+F01022  1C A8 78                    16          CMPQB 0, @-8
+F01025  CA 7D                       17          BLT s1
+F01027  54 15 7A                    18          MOVB R2, @-6
+F0102A  94 48 42                    19          MOVB -62(R1), R2
+F0102D                              20  s2:
+F0102D  1C A8 78                    21          CMPQB 0, @-8
+F01030  CA 7D                       22          BLT s2
+F01032  54 15 7A                    23          MOVB R2, @-6
+F01035  94 48 43                    24          MOVB -61(R1), R2
+F01038                              25  s3:
+F01038  1C A8 78                    26          CMPQB 0, @-8
+F0103B  CA 7D                       27          BLT s3
+F0103D  54 15 7A                    28          MOVB R2, @-6
+F01040  94 48 44                    29          MOVB -60(R1), R2
+F01043                              30  s4:
+F01043  1C A8 78                    31          CMPQB 0, @-8
+F01046  CA 7D                       32          BLT s4
+F01048  54 15 7A                    33          MOVB R2, @-6
+F0104B  94 48 45                    34          MOVB -59(R1), R2
+F0104E                              35  s5:
+F0104E  1C A8 78                    36          CMPQB 0, @-8
+F01051  CA 7D                       37          BLT s5
+F01053  54 15 7A                    38          MOVB R2, @-6
+F01056  94 48 46                    39          MOVB -58(R1), R2
+F01059                              40  s6:
+F01059  1C A8 78                    41          CMPQB 0, @-8
+F0105C  CA 7D                       42          BLT s6
+F0105E  54 15 7A                    43          MOVB R2, @-6
+F01061  94 48 47                    44          MOVB -57(R1), R2
+F01064                              45  s7:
+F01064  1C A8 78                    46          CMPQB 0, @-8
+F01067  CA 7D                       47          BLT s7
+F01069  54 15 7A                    48          MOVB R2, @-6
+F0106C  94 48 48                    49          MOVB -56(R1), R2
+F0106F                              50  s8:
+F0106F  1C A8 78                    51          CMPQB 0, @-8
+F01072  CA 7D                       52          BLT s8
+F01074  54 15 7A                    53          MOVB R2, @-6
+F01077  94 48 49                    54          MOVB -55(R1), R2
+F0107A                              55  s9:
+F0107A  1C A8 78                    56          CMPQB 0, @-8
+F0107D  CA 7D                       57          BLT s9
+F0107F  54 15 7A                    58          MOVB R2, @-6
+F01082  94 48 4A                    59          MOVB -54(R1), R2
+F01085                              60  s10:
+F01085  1C A8 78                    61          CMPQB 0, @-8
+F01088  CA 7D                       62          BLT s10
+F0108A  54 15 7A                    63          MOVB R2, @-6
+F0108D  94 48 4B                    64          MOVB -53(R1), R2
+F01090                              65  s11:
+F01090  1C A8 78                    66          CMPQB 0, @-8
+F01093  CA 7D                       67          BLT s11
+F01095  54 15 7A                    68          MOVB R2, @-6
+F01098  94 48 4C                    69          MOVB -52(R1), R2
+F0109B                              70  s12:
+F0109B  1C A8 78                    71          CMPQB 0, @-8
+F0109E  CA 7D                       72          BLT s12
+F010A0  54 15 7A                    73          MOVB R2, @-6
+F010A3  94 48 4D                    74          MOVB -51(R1), R2
+F010A6                              75  s13:
+F010A6  1C A8 78                    76          CMPQB 0, @-8
+F010A9  CA 7D                       77          BLT s13
+F010AB  54 15 7A                    78          MOVB R2, @-6
+F010AE  94 48 4E                    79          MOVB -50(R1), R2
+F010B1                              80  s14:
+F010B1  1C A8 78                    81          CMPQB 0, @-8
+F010B4  CA 7D                       82          BLT s14
+F010B6  54 15 7A                    83          MOVB R2, @-6
+F010B9  94 48 4F                    84          MOVB -49(R1), R2
+F010BC                              85  s15:
+F010BC  1C A8 78                    86          CMPQB 0, @-8
+F010BF  CA 7D                       87          BLT s15
+F010C1  54 15 7A                    88          MOVB R2, @-6
+F010C4  94 48 50                    89          MOVB -48(R1), R2
+F010C7                              90  s16:
+F010C7  1C A8 78                    91          CMPQB 0, @-8
+F010CA  CA 7D                       92          BLT s16
+F010CC  54 15 7A                    93          MOVB R2, @-6
+F010CF  94 48 51                    94          MOVB -47(R1), R2
+F010D2                              95  s17:
+F010D2  1C A8 78                    96          CMPQB 0, @-8
+F010D5  CA 7D                       97          BLT s17
+F010D7  54 15 7A                    98          MOVB R2, @-6
+F010DA  94 48 52                    99          MOVB -46(R1), R2
+F010DD                             100  s18:
+F010DD  1C A8 78                   101          CMPQB 0, @-8
+F010E0  CA 7D                      102          BLT s18
+F010E2  54 15 7A                   103          MOVB R2, @-6
+F010E5  94 48 53                   104          MOVB -45(R1), R2
+F010E8                             105  s19:
+F010E8  1C A8 78                   106          CMPQB 0, @-8
+F010EB  CA 7D                      107          BLT s19
+F010ED  54 15 7A                   108          MOVB R2, @-6
+F010F0  94 48 54                   109          MOVB -44(R1), R2
+F010F3                             110  s20:
+F010F3  1C A8 78                   111          CMPQB 0, @-8
+F010F6  CA 7D                      112          BLT s20
+F010F8  54 15 7A                   113          MOVB R2, @-6
+F010FB  94 48 55                   114          MOVB -43(R1), R2
+F010FE                             115  s21:
+F010FE  1C A8 78                   116          CMPQB 0, @-8
+F01101  CA 7D                      117          BLT s21
+F01103  54 15 7A                   118          MOVB R2, @-6
+F01106  94 48 56                   119          MOVB -42(R1), R2
+F01109                             120  s22:
+F01109  1C A8 78                   121          CMPQB 0, @-8
+F0110C  CA 7D                      122          BLT s22
+F0110E  54 15 7A                   123          MOVB R2, @-6
+F01111  94 48 57                   124          MOVB -41(R1), R2
+F01114                             125  s23:
+F01114  1C A8 78                   126          CMPQB 0, @-8
+F01117  CA 7D                      127          BLT s23
+F01119  54 15 7A                   128          MOVB R2, @-6
+F0111C  94 48 58                   129          MOVB -40(R1), R2
+F0111F                             130  s24:
+F0111F  1C A8 78                   131          CMPQB 0, @-8
+F01122  CA 7D                      132          BLT s24
+F01124  54 15 7A                   133          MOVB R2, @-6
+F01127  94 48 59                   134          MOVB -39(R1), R2
+F0112A                             135  s25:
+F0112A  1C A8 78                   136          CMPQB 0, @-8
+F0112D  CA 7D                      137          BLT s25
+F0112F  54 15 7A                   138          MOVB R2, @-6
+F01132  94 48 5A                   139          MOVB -38(R1), R2
+F01135                             140  s26:
+F01135  1C A8 78                   141          CMPQB 0, @-8
+F01138  CA 7D                      142          BLT s26
+F0113A  54 15 7A                   143          MOVB R2, @-6
+F0113D  94 48 5B                   144          MOVB -37(R1), R2
+F01140                             145  s27:
+F01140  1C A8 78                   146          CMPQB 0, @-8
+F01143  CA 7D                      147          BLT s27
+F01145  54 15 7A                   148          MOVB R2, @-6
+F01148  94 48 5C                   149          MOVB -36(R1), R2
+F0114B                             150  s28:
+F0114B  1C A8 78                   151          CMPQB 0, @-8
+F0114E  CA 7D                      152          BLT s28
+F01150  54 15 7A                   153          MOVB R2, @-6
+F01153  94 48 5D                   154          MOVB -35(R1), R2
+F01156                             155  s29:
+F01156  1C A8 78                   156          CMPQB 0, @-8
+F01159  CA 7D                      157          BLT s29
+F0115B  54 15 7A                   158          MOVB R2, @-6
+F0115E  94 48 5E                   159          MOVB -34(R1), R2
+F01161                             160  s30:
+F01161  1C A8 78                   161          CMPQB 0, @-8
+F01164  CA 7D                      162          BLT s30
+F01166  54 15 7A                   163          MOVB R2, @-6
+F01169  94 48 5F                   164          MOVB -33(R1), R2
+F0116C                             165  s31:
+F0116C  1C A8 78                   166          CMPQB 0, @-8
+F0116F  CA 7D                      167          BLT s31
+F01171  54 15 7A                   168          MOVB R2, @-6
+F01174  94 48 60                   169          MOVB -32(R1), R2
+F01177                             170  s32:
+F01177  1C A8 78                   171          CMPQB 0, @-8
+F0117A  CA 7D                      172          BLT s32
+F0117C  54 15 7A                   173          MOVB R2, @-6
+F0117F  94 48 61                   174          MOVB -31(R1), R2
+F01182                             175  s33:
+F01182  1C A8 78                   176          CMPQB 0, @-8
+F01185  CA 7D                      177          BLT s33
+F01187  54 15 7A                   178          MOVB R2, @-6
+F0118A  94 48 62                   179          MOVB -30(R1), R2
+F0118D                             180  s34:
+F0118D  1C A8 78                   181          CMPQB 0, @-8
+F01190  CA 7D                      182          BLT s34
+F01192  54 15 7A                   183          MOVB R2, @-6
+F01195  94 48 63                   184          MOVB -29(R1), R2
+F01198                             185  s35:
+F01198  1C A8 78                   186          CMPQB 0, @-8
+F0119B  CA 7D                      187          BLT s35
+F0119D  54 15 7A                   188          MOVB R2, @-6
+F011A0  94 48 64                   189          MOVB -28(R1), R2
+F011A3                             190  s36:
+F011A3  1C A8 78                   191          CMPQB 0, @-8
+F011A6  CA 7D                      192          BLT s36
+F011A8  54 15 7A                   193          MOVB R2, @-6
+F011AB  94 48 65                   194          MOVB -27(R1), R2
+F011AE                             195  s37:
+F011AE  1C A8 78                   196          CMPQB 0, @-8
+F011B1  CA 7D                      197          BLT s37
+F011B3  54 15 7A                   198          MOVB R2, @-6
+F011B6  94 48 66                   199          MOVB -26(R1), R2
+F011B9                             200  s38:
+F011B9  1C A8 78                   201          CMPQB 0, @-8
+F011BC  CA 7D                      202          BLT s38
+F011BE  54 15 7A                   203          MOVB R2, @-6
+F011C1  94 48 67                   204          MOVB -25(R1), R2
+F011C4                             205  s39:
+F011C4  1C A8 78                   206          CMPQB 0, @-8
+F011C7  CA 7D                      207          BLT s39
+F011C9  54 15 7A                   208          MOVB R2, @-6
+F011CC  94 48 68                   209          MOVB -24(R1), R2
+F011CF                             210  s40:
+F011CF  1C A8 78                   211          CMPQB 0, @-8
+F011D2  CA 7D                      212          BLT s40
+F011D4  54 15 7A                   213          MOVB R2, @-6
+F011D7  94 48 69                   214          MOVB -23(R1), R2
+F011DA                             215  s41:
+F011DA  1C A8 78                   216          CMPQB 0, @-8
+F011DD  CA 7D                      217          BLT s41
+F011DF  54 15 7A                   218          MOVB R2, @-6
+F011E2  94 48 6A                   219          MOVB -22(R1), R2
+F011E5                             220  s42:
+F011E5  1C A8 78                   221          CMPQB 0, @-8
+F011E8  CA 7D                      222          BLT s42
+F011EA  54 15 7A                   223          MOVB R2, @-6
+F011ED  94 48 6B                   224          MOVB -21(R1), R2
+F011F0                             225  s43:
+F011F0  1C A8 78                   226          CMPQB 0, @-8
+F011F3  CA 7D                      227          BLT s43
+F011F5  54 15 7A                   228          MOVB R2, @-6
+F011F8  94 48 6C                   229          MOVB -20(R1), R2
+F011FB                             230  s44:
+F011FB  1C A8 78                   231          CMPQB 0, @-8
+F011FE  CA 7D                      232          BLT s44
+F01200  54 15 7A                   233          MOVB R2, @-6
+F01203  94 48 6D                   234          MOVB -19(R1), R2
+F01206                             235  s45:
+F01206  1C A8 78                   236          CMPQB 0, @-8
+F01209  CA 7D                      237          BLT s45
+F0120B  54 15 7A                   238          MOVB R2, @-6
+F0120E  94 48 6E                   239          MOVB -18(R1), R2
+F01211                             240  s46:
+F01211  1C A8 78                   241          CMPQB 0, @-8
+F01214  CA 7D                      242          BLT s46
+F01216  54 15 7A                   243          MOVB R2, @-6
+F01219  94 48 6F                   244          MOVB -17(R1), R2
+F0121C                             245  s47:
+F0121C  1C A8 78                   246          CMPQB 0, @-8
+F0121F  CA 7D                      247          BLT s47
+F01221  54 15 7A                   248          MOVB R2, @-6
+F01224  94 48 70                   249          MOVB -16(R1), R2
+F01227                             250  s48:
+F01227  1C A8 78                   251          CMPQB 0, @-8
+F0122A  CA 7D                      252          BLT s48
+F0122C  54 15 7A                   253          MOVB R2, @-6
+F0122F  94 48 71                   254          MOVB -15(R1), R2
+F01232                             255  s49:
+F01232  1C A8 78                   256          CMPQB 0, @-8
+F01235  CA 7D                      257          BLT s49
+F01237  54 15 7A                   258          MOVB R2, @-6
+F0123A  94 48 72                   259          MOVB -14(R1), R2
+F0123D                             260  s50:
+F0123D  1C A8 78                   261          CMPQB 0, @-8
+F01240  CA 7D                      262          BLT s50
+F01242  54 15 7A                   263          MOVB R2, @-6
+F01245  94 48 73                   264          MOVB -13(R1), R2
+F01248                             265  s51:
+F01248  1C A8 78                   266          CMPQB 0, @-8
+F0124B  CA 7D                      267          BLT s51
+F0124D  54 15 7A                   268          MOVB R2, @-6
+F01250  94 48 74                   269          MOVB -12(R1), R2
+F01253                             270  s52:
+F01253  1C A8 78                   271          CMPQB 0, @-8
+F01256  CA 7D                      272          BLT s52
+F01258  54 15 7A                   273          MOVB R2, @-6
+F0125B  94 48 75                   274          MOVB -11(R1), R2
+F0125E                             275  s53:
+F0125E  1C A8 78                   276          CMPQB 0, @-8
+F01261  CA 7D                      277          BLT s53
+F01263  54 15 7A                   278          MOVB R2, @-6
+F01266  94 48 76                   279          MOVB -10(R1), R2
+F01269                             280  s54:
+F01269  1C A8 78                   281          CMPQB 0, @-8
+F0126C  CA 7D                      282          BLT s54
+F0126E  54 15 7A                   283          MOVB R2, @-6
+F01271  94 48 77                   284          MOVB -9(R1), R2
+F01274                             285  s55:
+F01274  1C A8 78                   286          CMPQB 0, @-8
+F01277  CA 7D                      287          BLT s55
+F01279  54 15 7A                   288          MOVB R2, @-6
+F0127C  94 48 78                   289          MOVB -8(R1), R2
+F0127F                             290  s56:
+F0127F  1C A8 78                   291          CMPQB 0, @-8
+F01282  CA 7D                      292          BLT s56
+F01284  54 15 7A                   293          MOVB R2, @-6
+F01287  94 48 79                   294          MOVB -7(R1), R2
+F0128A                             295  s57:
+F0128A  1C A8 78                   296          CMPQB 0, @-8
+F0128D  CA 7D                      297          BLT s57
+F0128F  54 15 7A                   298          MOVB R2, @-6
+F01292  94 48 7A                   299          MOVB -6(R1), R2
+F01295                             300  s58:
+F01295  1C A8 78                   301          CMPQB 0, @-8
+F01298  CA 7D                      302          BLT s58
+F0129A  54 15 7A                   303          MOVB R2, @-6
+F0129D  94 48 7B                   304          MOVB -5(R1), R2
+F012A0                             305  s59:
+F012A0  1C A8 78                   306          CMPQB 0, @-8
+F012A3  CA 7D                      307          BLT s59
+F012A5  54 15 7A                   308          MOVB R2, @-6
+F012A8  94 48 7C                   309          MOVB -4(R1), R2
+F012AB                             310  s60:
+F012AB  1C A8 78                   311          CMPQB 0, @-8
+F012AE  CA 7D                      312          BLT s60
+F012B0  54 15 7A                   313          MOVB R2, @-6
+F012B3  94 48 7D                   314          MOVB -3(R1), R2
+F012B6                             315  s61:
+F012B6  1C A8 78                   316          CMPQB 0, @-8
+F012B9  CA 7D                      317          BLT s61
+F012BB  54 15 7A                   318          MOVB R2, @-6
+F012BE  94 48 7E                   319          MOVB -2(R1), R2
+F012C1                             320  s62:
+F012C1  1C A8 78                   321          CMPQB 0, @-8
+F012C4  CA 7D                      322          BLT s62
+F012C6  54 15 7A                   323          MOVB R2, @-6
+F012C9  94 48 7F                   324          MOVB -1(R1), R2
+F012CC                             325  s63:
+F012CC  1C A8 78                   326          CMPQB 0, @-8
+F012CF  CA 7D                      327          BLT s63
+F012D1  54 15 7A                   328          MOVB R2, @-6
+F012D4  94 48 00                   329          MOVB 0(R1), R2
+F012D7                             330  s64:
+F012D7  1C A8 78                   331          CMPQB 0, @-8
+F012DA  CA 7D                      332          BLT s64
+F012DC  54 15 7A                   333          MOVB R2, @-6
+F012DF  94 48 01                   334          MOVB 1(R1), R2
+F012E2                             335  s65:
+F012E2  1C A8 78                   336          CMPQB 0, @-8
+F012E5  CA 7D                      337          BLT s65
+F012E7  54 15 7A                   338          MOVB R2, @-6
+F012EA  94 48 02                   339          MOVB 2(R1), R2
+F012ED                             340  s66:
+F012ED  1C A8 78                   341          CMPQB 0, @-8
+F012F0  CA 7D                      342          BLT s66
+F012F2  54 15 7A                   343          MOVB R2, @-6
+F012F5  94 48 03                   344          MOVB 3(R1), R2
+F012F8                             345  s67:
+F012F8  1C A8 78                   346          CMPQB 0, @-8
+F012FB  CA 7D                      347          BLT s67
+F012FD  54 15 7A                   348          MOVB R2, @-6
+F01300  94 48 04                   349          MOVB 4(R1), R2
+F01303                             350  s68:
+F01303  1C A8 78                   351          CMPQB 0, @-8
+F01306  CA 7D                      352          BLT s68
+F01308  54 15 7A                   353          MOVB R2, @-6
+F0130B  94 48 05                   354          MOVB 5(R1), R2
+F0130E                             355  s69:
+F0130E  1C A8 78                   356          CMPQB 0, @-8
+F01311  CA 7D                      357          BLT s69
+F01313  54 15 7A                   358          MOVB R2, @-6
+F01316  94 48 06                   359          MOVB 6(R1), R2
+F01319                             360  s70:
+F01319  1C A8 78                   361          CMPQB 0, @-8
+F0131C  CA 7D                      362          BLT s70
+F0131E  54 15 7A                   363          MOVB R2, @-6
+F01321  94 48 07                   364          MOVB 7(R1), R2
+F01324                             365  s71:
+F01324  1C A8 78                   366          CMPQB 0, @-8
+F01327  CA 7D                      367          BLT s71
+F01329  54 15 7A                   368          MOVB R2, @-6
+F0132C  94 48 08                   369          MOVB 8(R1), R2
+F0132F                             370  s72:
+F0132F  1C A8 78                   371          CMPQB 0, @-8
+F01332  CA 7D                      372          BLT s72
+F01334  54 15 7A                   373          MOVB R2, @-6
+F01337  94 48 09                   374          MOVB 9(R1), R2
+F0133A                             375  s73:
+F0133A  1C A8 78                   376          CMPQB 0, @-8
+F0133D  CA 7D                      377          BLT s73
+F0133F  54 15 7A                   378          MOVB R2, @-6
+F01342  94 48 0A                   379          MOVB 10(R1), R2
+F01345                             380  s74:
+F01345  1C A8 78                   381          CMPQB 0, @-8
+F01348  CA 7D                      382          BLT s74
+F0134A  54 15 7A                   383          MOVB R2, @-6
+F0134D  94 48 0B                   384          MOVB 11(R1), R2
+F01350                             385  s75:
+F01350  1C A8 78                   386          CMPQB 0, @-8
+F01353  CA 7D                      387          BLT s75
+F01355  54 15 7A                   388          MOVB R2, @-6
+F01358  94 48 0C                   389          MOVB 12(R1), R2
+F0135B                             390  s76:
+F0135B  1C A8 78                   391          CMPQB 0, @-8
+F0135E  CA 7D                      392          BLT s76
+F01360  54 15 7A                   393          MOVB R2, @-6
+F01363  94 48 0D                   394          MOVB 13(R1), R2
+F01366                             395  s77:
+F01366  1C A8 78                   396          CMPQB 0, @-8
+F01369  CA 7D                      397          BLT s77
+F0136B  54 15 7A                   398          MOVB R2, @-6
+F0136E  94 48 0E                   399          MOVB 14(R1), R2
+F01371                             400  s78:
+F01371  1C A8 78                   401          CMPQB 0, @-8
+F01374  CA 7D                      402          BLT s78
+F01376  54 15 7A                   403          MOVB R2, @-6
+F01379  94 48 0F                   404          MOVB 15(R1), R2
+F0137C                             405  s79:
+F0137C  1C A8 78                   406          CMPQB 0, @-8
+F0137F  CA 7D                      407          BLT s79
+F01381  54 15 7A                   408          MOVB R2, @-6
+F01384  94 48 10                   409          MOVB 16(R1), R2
+F01387                             410  s80:
+F01387  1C A8 78                   411          CMPQB 0, @-8
+F0138A  CA 7D                      412          BLT s80
+F0138C  54 15 7A                   413          MOVB R2, @-6
+F0138F  94 48 11                   414          MOVB 17(R1), R2
+F01392                             415  s81:
+F01392  1C A8 78                   416          CMPQB 0, @-8
+F01395  CA 7D                      417          BLT s81
+F01397  54 15 7A                   418          MOVB R2, @-6
+F0139A  94 48 12                   419          MOVB 18(R1), R2
+F0139D                             420  s82:
+F0139D  1C A8 78                   421          CMPQB 0, @-8
+F013A0  CA 7D                      422          BLT s82
+F013A2  54 15 7A                   423          MOVB R2, @-6
+F013A5  94 48 13                   424          MOVB 19(R1), R2
+F013A8                             425  s83:
+F013A8  1C A8 78                   426          CMPQB 0, @-8
+F013AB  CA 7D                      427          BLT s83
+F013AD  54 15 7A                   428          MOVB R2, @-6
+F013B0  94 48 14                   429          MOVB 20(R1), R2
+F013B3                             430  s84:
+F013B3  1C A8 78                   431          CMPQB 0, @-8
+F013B6  CA 7D                      432          BLT s84
+F013B8  54 15 7A                   433          MOVB R2, @-6
+F013BB  94 48 15                   434          MOVB 21(R1), R2
+F013BE                             435  s85:
+F013BE  1C A8 78                   436          CMPQB 0, @-8
+F013C1  CA 7D                      437          BLT s85
+F013C3  54 15 7A                   438          MOVB R2, @-6
+F013C6  94 48 16                   439          MOVB 22(R1), R2
+F013C9                             440  s86:
+F013C9  1C A8 78                   441          CMPQB 0, @-8
+F013CC  CA 7D                      442          BLT s86
+F013CE  54 15 7A                   443          MOVB R2, @-6
+F013D1  94 48 17                   444          MOVB 23(R1), R2
+F013D4                             445  s87:
+F013D4  1C A8 78                   446          CMPQB 0, @-8
+F013D7  CA 7D                      447          BLT s87
+F013D9  54 15 7A                   448          MOVB R2, @-6
+F013DC  94 48 18                   449          MOVB 24(R1), R2
+F013DF                             450  s88:
+F013DF  1C A8 78                   451          CMPQB 0, @-8
+F013E2  CA 7D                      452          BLT s88
+F013E4  54 15 7A                   453          MOVB R2, @-6
+F013E7  94 48 19                   454          MOVB 25(R1), R2
+F013EA                             455  s89:
+F013EA  1C A8 78                   456          CMPQB 0, @-8
+F013ED  CA 7D                      457          BLT s89
+F013EF  54 15 7A                   458          MOVB R2, @-6
+F013F2  94 48 1A                   459          MOVB 26(R1), R2
+F013F5                             460  s90:
+F013F5  1C A8 78                   461          CMPQB 0, @-8
+F013F8  CA 7D                      462          BLT s90
+F013FA  54 15 7A                   463          MOVB R2, @-6
+F013FD  94 48 1B                   464          MOVB 27(R1), R2
+F01400                             465  s91:
+F01400  1C A8 78                   466          CMPQB 0, @-8
+F01403  CA 7D                      467          BLT s91
+F01405  54 15 7A                   468          MOVB R2, @-6
+F01408  94 48 1C                   469          MOVB 28(R1), R2
+F0140B                             470  s92:
+F0140B  1C A8 78                   471          CMPQB 0, @-8
+F0140E  CA 7D                      472          BLT s92
+F01410  54 15 7A                   473          MOVB R2, @-6
+F01413  94 48 1D                   474          MOVB 29(R1), R2
+F01416                             475  s93:
+F01416  1C A8 78                   476          CMPQB 0, @-8
+F01419  CA 7D                      477          BLT s93
+F0141B  54 15 7A                   478          MOVB R2, @-6
+F0141E  94 48 1E                   479          MOVB 30(R1), R2
+F01421                             480  s94:
+F01421  1C A8 78                   481          CMPQB 0, @-8
+F01424  CA 7D                      482          BLT s94
+F01426  54 15 7A                   483          MOVB R2, @-6
+F01429  94 48 1F                   484          MOVB 31(R1), R2
+F0142C                             485  s95:
+F0142C  1C A8 78                   486          CMPQB 0, @-8
+F0142F  CA 7D                      487          BLT s95
+F01431  54 15 7A                   488          MOVB R2, @-6
+F01434  94 48 20                   489          MOVB 32(R1), R2
+F01437                             490  s96:
+F01437  1C A8 78                   491          CMPQB 0, @-8
+F0143A  CA 7D                      492          BLT s96
+F0143C  54 15 7A                   493          MOVB R2, @-6
+F0143F  94 48 21                   494          MOVB 33(R1), R2
+F01442                             495  s97:
+F01442  1C A8 78                   496          CMPQB 0, @-8
+F01445  CA 7D                      497          BLT s97
+F01447  54 15 7A                   498          MOVB R2, @-6
+F0144A  94 48 22                   499          MOVB 34(R1), R2
+F0144D                             500  s98:
+F0144D  1C A8 78                   501          CMPQB 0, @-8
+F01450  CA 7D                      502          BLT s98
+F01452  54 15 7A                   503          MOVB R2, @-6
+F01455  94 48 23                   504          MOVB 35(R1), R2
+F01458                             505  s99:
+F01458  1C A8 78                   506          CMPQB 0, @-8
+F0145B  CA 7D                      507          BLT s99
+F0145D  54 15 7A                   508          MOVB R2, @-6
+F01460  94 48 24                   509          MOVB 36(R1), R2
+F01463                             510  s100:
+F01463  1C A8 78                   511          CMPQB 0, @-8
+F01466  CA 7D                      512          BLT s100
+F01468  54 15 7A                   513          MOVB R2, @-6
+F0146B  94 48 25                   514          MOVB 37(R1), R2
+F0146E                             515  s101:
+F0146E  1C A8 78                   516          CMPQB 0, @-8
+F01471  CA 7D                      517          BLT s101
+F01473  54 15 7A                   518          MOVB R2, @-6
+F01476  94 48 26                   519          MOVB 38(R1), R2
+F01479                             520  s102:
+F01479  1C A8 78                   521          CMPQB 0, @-8
+F0147C  CA 7D                      522          BLT s102
+F0147E  54 15 7A                   523          MOVB R2, @-6
+F01481  94 48 27                   524          MOVB 39(R1), R2
+F01484                             525  s103:
+F01484  1C A8 78                   526          CMPQB 0, @-8
+F01487  CA 7D                      527          BLT s103
+F01489  54 15 7A                   528          MOVB R2, @-6
+F0148C  94 48 28                   529          MOVB 40(R1), R2
+F0148F                             530  s104:
+F0148F  1C A8 78                   531          CMPQB 0, @-8
+F01492  CA 7D                      532          BLT s104
+F01494  54 15 7A                   533          MOVB R2, @-6
+F01497  94 48 29                   534          MOVB 41(R1), R2
+F0149A                             535  s105:
+F0149A  1C A8 78                   536          CMPQB 0, @-8
+F0149D  CA 7D                      537          BLT s105
+F0149F  54 15 7A                   538          MOVB R2, @-6
+F014A2  94 48 2A                   539          MOVB 42(R1), R2
+F014A5                             540  s106:
+F014A5  1C A8 78                   541          CMPQB 0, @-8
+F014A8  CA 7D                      542          BLT s106
+F014AA  54 15 7A                   543          MOVB R2, @-6
+F014AD  94 48 2B                   544          MOVB 43(R1), R2
+F014B0                             545  s107:
+F014B0  1C A8 78                   546          CMPQB 0, @-8
+F014B3  CA 7D                      547          BLT s107
+F014B5  54 15 7A                   548          MOVB R2, @-6
+F014B8  94 48 2C                   549          MOVB 44(R1), R2
+F014BB                             550  s108:
+F014BB  1C A8 78                   551          CMPQB 0, @-8
+F014BE  CA 7D                      552          BLT s108
+F014C0  54 15 7A                   553          MOVB R2, @-6
+F014C3  94 48 2D                   554          MOVB 45(R1), R2
+F014C6                             555  s109:
+F014C6  1C A8 78                   556          CMPQB 0, @-8
+F014C9  CA 7D                      557          BLT s109
+F014CB  54 15 7A                   558          MOVB R2, @-6
+F014CE  94 48 2E                   559          MOVB 46(R1), R2
+F014D1                             560  s110:
+F014D1  1C A8 78                   561          CMPQB 0, @-8
+F014D4  CA 7D                      562          BLT s110
+F014D6  54 15 7A                   563          MOVB R2, @-6
+F014D9  94 48 2F                   564          MOVB 47(R1), R2
+F014DC                             565  s111:
+F014DC  1C A8 78                   566          CMPQB 0, @-8
+F014DF  CA 7D                      567          BLT s111
+F014E1  54 15 7A                   568          MOVB R2, @-6
+F014E4  94 48 30                   569          MOVB 48(R1), R2
+F014E7                             570  s112:
+F014E7  1C A8 78                   571          CMPQB 0, @-8
+F014EA  CA 7D                      572          BLT s112
+F014EC  54 15 7A                   573          MOVB R2, @-6
+F014EF  94 48 31                   574          MOVB 49(R1), R2
+F014F2                             575  s113:
+F014F2  1C A8 78                   576          CMPQB 0, @-8
+F014F5  CA 7D                      577          BLT s113
+F014F7  54 15 7A                   578          MOVB R2, @-6
+F014FA  94 48 32                   579          MOVB 50(R1), R2
+F014FD                             580  s114:
+F014FD  1C A8 78                   581          CMPQB 0, @-8
+F01500  CA 7D                      582          BLT s114
+F01502  54 15 7A                   583          MOVB R2, @-6
+F01505  94 48 33                   584          MOVB 51(R1), R2
+F01508                             585  s115:
+F01508  1C A8 78                   586          CMPQB 0, @-8
+F0150B  CA 7D                      587          BLT s115
+F0150D  54 15 7A                   588          MOVB R2, @-6
+F01510  94 48 34                   589          MOVB 52(R1), R2
+F01513                             590  s116:
+F01513  1C A8 78                   591          CMPQB 0, @-8
+F01516  CA 7D                      592          BLT s116
+F01518  54 15 7A                   593          MOVB R2, @-6
+F0151B  94 48 35                   594          MOVB 53(R1), R2
+F0151E                             595  s117:
+F0151E  1C A8 78                   596          CMPQB 0, @-8
+F01521  CA 7D                      597          BLT s117
+F01523  54 15 7A                   598          MOVB R2, @-6
+F01526  94 48 36                   599          MOVB 54(R1), R2
+F01529                             600  s118:
+F01529  1C A8 78                   601          CMPQB 0, @-8
+F0152C  CA 7D                      602          BLT s118
+F0152E  54 15 7A                   603          MOVB R2, @-6
+F01531  94 48 37                   604          MOVB 55(R1), R2
+F01534                             605  s119:
+F01534  1C A8 78                   606          CMPQB 0, @-8
+F01537  CA 7D                      607          BLT s119
+F01539  54 15 7A                   608          MOVB R2, @-6
+F0153C  94 48 38                   609          MOVB 56(R1), R2
+F0153F                             610  s120:
+F0153F  1C A8 78                   611          CMPQB 0, @-8
+F01542  CA 7D                      612          BLT s120
+F01544  54 15 7A                   613          MOVB R2, @-6
+F01547  94 48 39                   614          MOVB 57(R1), R2
+F0154A                             615  s121:
+F0154A  1C A8 78                   616          CMPQB 0, @-8
+F0154D  CA 7D                      617          BLT s121
+F0154F  54 15 7A                   618          MOVB R2, @-6
+F01552  94 48 3A                   619          MOVB 58(R1), R2
+F01555                             620  s122:
+F01555  1C A8 78                   621          CMPQB 0, @-8
+F01558  CA 7D                      622          BLT s122
+F0155A  54 15 7A                   623          MOVB R2, @-6
+F0155D  94 48 3B                   624          MOVB 59(R1), R2
+F01560                             625  s123:
+F01560  1C A8 78                   626          CMPQB 0, @-8
+F01563  CA 7D                      627          BLT s123
+F01565  54 15 7A                   628          MOVB R2, @-6
+F01568  94 48 3C                   629          MOVB 60(R1), R2
+F0156B                             630  s124:
+F0156B  1C A8 78                   631          CMPQB 0, @-8
+F0156E  CA 7D                      632          BLT s124
+F01570  54 15 7A                   633          MOVB R2, @-6
+F01573  94 48 3D                   634          MOVB 61(R1), R2
+F01576                             635  s125:
+F01576  1C A8 78                   636          CMPQB 0, @-8
+F01579  CA 7D                      637          BLT s125
+F0157B  54 15 7A                   638          MOVB R2, @-6
+F0157E  94 48 3E                   639          MOVB 62(R1), R2
+F01581                             640  s126:
+F01581  1C A8 78                   641          CMPQB 0, @-8
+F01584  CA 7D                      642          BLT s126
+F01586  54 15 7A                   643          MOVB R2, @-6
+F01589  94 48 3F                   644          MOVB 63(R1), R2
+F0158C                             645  s127:
+F0158C  1C A8 78                   646          CMPQB 0, @-8
+F0158F  CA 7D                      647          BLT s127
+F01591  54 15 7A                   648          MOVB R2, @-6
+F01594  94 40 40                   649          MOVB -64(R0), R2
+F01597                             650  s128:
+F01597  1C A8 78                   651          CMPQB 0, @-8
+F0159A  CA 7D                      652          BLT s128
+F0159C  54 15 7A                   653          MOVB R2, @-6
+F0159F  94 40 41                   654          MOVB -63(R0), R2
+F015A2                             655  s129:
+F015A2  1C A8 78                   656          CMPQB 0, @-8
+F015A5  CA 7D                      657          BLT s129
+F015A7  54 15 7A                   658          MOVB R2, @-6
+F015AA  94 40 42                   659          MOVB -62(R0), R2
+F015AD                             660  s130:
+F015AD  1C A8 78                   661          CMPQB 0, @-8
+F015B0  CA 7D                      662          BLT s130
+F015B2  54 15 7A                   663          MOVB R2, @-6
+F015B5  94 40 43                   664          MOVB -61(R0), R2
+F015B8                             665  s131:
+F015B8  1C A8 78                   666          CMPQB 0, @-8
+F015BB  CA 7D                      667          BLT s131
+F015BD  54 15 7A                   668          MOVB R2, @-6
+F015C0  94 40 44                   669          MOVB -60(R0), R2
+F015C3                             670  s132:
+F015C3  1C A8 78                   671          CMPQB 0, @-8
+F015C6  CA 7D                      672          BLT s132
+F015C8  54 15 7A                   673          MOVB R2, @-6
+F015CB  94 40 45                   674          MOVB -59(R0), R2
+F015CE                             675  s133:
+F015CE  1C A8 78                   676          CMPQB 0, @-8
+F015D1  CA 7D                      677          BLT s133
+F015D3  54 15 7A                   678          MOVB R2, @-6
+F015D6  94 40 46                   679          MOVB -58(R0), R2
+F015D9                             680  s134:
+F015D9  1C A8 78                   681          CMPQB 0, @-8
+F015DC  CA 7D                      682          BLT s134
+F015DE  54 15 7A                   683          MOVB R2, @-6
+F015E1  94 40 47                   684          MOVB -57(R0), R2
+F015E4                             685  s135:
+F015E4  1C A8 78                   686          CMPQB 0, @-8
+F015E7  CA 7D                      687          BLT s135
+F015E9  54 15 7A                   688          MOVB R2, @-6
+F015EC  94 40 48                   689          MOVB -56(R0), R2
+F015EF                             690  s136:
+F015EF  1C A8 78                   691          CMPQB 0, @-8
+F015F2  CA 7D                      692          BLT s136
+F015F4  54 15 7A                   693          MOVB R2, @-6
+F015F7  94 40 49                   694          MOVB -55(R0), R2
+F015FA                             695  s137:
+F015FA  1C A8 78                   696          CMPQB 0, @-8
+F015FD  CA 7D                      697          BLT s137
+F015FF  54 15 7A                   698          MOVB R2, @-6
+F01602  94 40 4A                   699          MOVB -54(R0), R2
+F01605                             700  s138:
+F01605  1C A8 78                   701          CMPQB 0, @-8
+F01608  CA 7D                      702          BLT s138
+F0160A  54 15 7A                   703          MOVB R2, @-6
+F0160D  94 40 4B                   704          MOVB -53(R0), R2
+F01610                             705  s139:
+F01610  1C A8 78                   706          CMPQB 0, @-8
+F01613  CA 7D                      707          BLT s139
+F01615  54 15 7A                   708          MOVB R2, @-6
+F01618  94 40 4C                   709          MOVB -52(R0), R2
+F0161B                             710  s140:
+F0161B  1C A8 78                   711          CMPQB 0, @-8
+F0161E  CA 7D                      712          BLT s140
+F01620  54 15 7A                   713          MOVB R2, @-6
+F01623  94 40 4D                   714          MOVB -51(R0), R2
+F01626                             715  s141:
+F01626  1C A8 78                   716          CMPQB 0, @-8
+F01629  CA 7D                      717          BLT s141
+F0162B  54 15 7A                   718          MOVB R2, @-6
+F0162E  94 40 4E                   719          MOVB -50(R0), R2
+F01631                             720  s142:
+F01631  1C A8 78                   721          CMPQB 0, @-8
+F01634  CA 7D                      722          BLT s142
+F01636  54 15 7A                   723          MOVB R2, @-6
+F01639  94 40 4F                   724          MOVB -49(R0), R2
+F0163C                             725  s143:
+F0163C  1C A8 78                   726          CMPQB 0, @-8
+F0163F  CA 7D                      727          BLT s143
+F01641  54 15 7A                   728          MOVB R2, @-6
+F01644  94 40 50                   729          MOVB -48(R0), R2
+F01647                             730  s144:
+F01647  1C A8 78                   731          CMPQB 0, @-8
+F0164A  CA 7D                      732          BLT s144
+F0164C  54 15 7A                   733          MOVB R2, @-6
+F0164F  94 40 51                   734          MOVB -47(R0), R2
+F01652                             735  s145:
+F01652  1C A8 78                   736          CMPQB 0, @-8
+F01655  CA 7D                      737          BLT s145
+F01657  54 15 7A                   738          MOVB R2, @-6
+F0165A  94 40 52                   739          MOVB -46(R0), R2
+F0165D                             740  s146:
+F0165D  1C A8 78                   741          CMPQB 0, @-8
+F01660  CA 7D                      742          BLT s146
+F01662  54 15 7A                   743          MOVB R2, @-6
+F01665  94 40 53                   744          MOVB -45(R0), R2
+F01668                             745  s147:
+F01668  1C A8 78                   746          CMPQB 0, @-8
+F0166B  CA 7D                      747          BLT s147
+F0166D  54 15 7A                   748          MOVB R2, @-6
+F01670  94 40 54                   749          MOVB -44(R0), R2
+F01673                             750  s148:
+F01673  1C A8 78                   751          CMPQB 0, @-8
+F01676  CA 7D                      752          BLT s148
+F01678  54 15 7A                   753          MOVB R2, @-6
+F0167B  94 40 55                   754          MOVB -43(R0), R2
+F0167E                             755  s149:
+F0167E  1C A8 78                   756          CMPQB 0, @-8
+F01681  CA 7D                      757          BLT s149
+F01683  54 15 7A                   758          MOVB R2, @-6
+F01686  94 40 56                   759          MOVB -42(R0), R2
+F01689                             760  s150:
+F01689  1C A8 78                   761          CMPQB 0, @-8
+F0168C  CA 7D                      762          BLT s150
+F0168E  54 15 7A                   763          MOVB R2, @-6
+F01691  94 40 57                   764          MOVB -41(R0), R2
+F01694                             765  s151:
+F01694  1C A8 78                   766          CMPQB 0, @-8
+F01697  CA 7D                      767          BLT s151
+F01699  54 15 7A                   768          MOVB R2, @-6
+F0169C  94 40 58                   769          MOVB -40(R0), R2
+F0169F                             770  s152:
+F0169F  1C A8 78                   771          CMPQB 0, @-8
+F016A2  CA 7D                      772          BLT s152
+F016A4  54 15 7A                   773          MOVB R2, @-6
+F016A7  94 40 59                   774          MOVB -39(R0), R2
+F016AA                             775  s153:
+F016AA  1C A8 78                   776          CMPQB 0, @-8
+F016AD  CA 7D                      777          BLT s153
+F016AF  54 15 7A                   778          MOVB R2, @-6
+F016B2  94 40 5A                   779          MOVB -38(R0), R2
+F016B5                             780  s154:
+F016B5  1C A8 78                   781          CMPQB 0, @-8
+F016B8  CA 7D                      782          BLT s154
+F016BA  54 15 7A                   783          MOVB R2, @-6
+F016BD  94 40 5B                   784          MOVB -37(R0), R2
+F016C0                             785  s155:
+F016C0  1C A8 78                   786          CMPQB 0, @-8
+F016C3  CA 7D                      787          BLT s155
+F016C5  54 15 7A                   788          MOVB R2, @-6
+F016C8  94 40 5C                   789          MOVB -36(R0), R2
+F016CB                             790  s156:
+F016CB  1C A8 78                   791          CMPQB 0, @-8
+F016CE  CA 7D                      792          BLT s156
+F016D0  54 15 7A                   793          MOVB R2, @-6
+F016D3  94 40 5D                   794          MOVB -35(R0), R2
+F016D6                             795  s157:
+F016D6  1C A8 78                   796          CMPQB 0, @-8
+F016D9  CA 7D                      797          BLT s157
+F016DB  54 15 7A                   798          MOVB R2, @-6
+F016DE  94 40 5E                   799          MOVB -34(R0), R2
+F016E1                             800  s158:
+F016E1  1C A8 78                   801          CMPQB 0, @-8
+F016E4  CA 7D                      802          BLT s158
+F016E6  54 15 7A                   803          MOVB R2, @-6
+F016E9  94 40 5F                   804          MOVB -33(R0), R2
+F016EC                             805  s159:
+F016EC  1C A8 78                   806          CMPQB 0, @-8
+F016EF  CA 7D                      807          BLT s159
+F016F1  54 15 7A                   808          MOVB R2, @-6
+F016F4  94 40 60                   809          MOVB -32(R0), R2
+F016F7                             810  s160:
+F016F7  1C A8 78                   811          CMPQB 0, @-8
+F016FA  CA 7D                      812          BLT s160
+F016FC  54 15 7A                   813          MOVB R2, @-6
+F016FF  94 40 61                   814          MOVB -31(R0), R2
+F01702                             815  s161:
+F01702  1C A8 78                   816          CMPQB 0, @-8
+F01705  CA 7D                      817          BLT s161
+F01707  54 15 7A                   818          MOVB R2, @-6
+F0170A  94 40 62                   819          MOVB -30(R0), R2
+F0170D                             820  s162:
+F0170D  1C A8 78                   821          CMPQB 0, @-8
+F01710  CA 7D                      822          BLT s162
+F01712  54 15 7A                   823          MOVB R2, @-6
+F01715  94 40 63                   824          MOVB -29(R0), R2
+F01718                             825  s163:
+F01718  1C A8 78                   826          CMPQB 0, @-8
+F0171B  CA 7D                      827          BLT s163
+F0171D  54 15 7A                   828          MOVB R2, @-6
+F01720  94 40 64                   829          MOVB -28(R0), R2
+F01723                             830  s164:
+F01723  1C A8 78                   831          CMPQB 0, @-8
+F01726  CA 7D                      832          BLT s164
+F01728  54 15 7A                   833          MOVB R2, @-6
+F0172B  94 40 65                   834          MOVB -27(R0), R2
+F0172E                             835  s165:
+F0172E  1C A8 78                   836          CMPQB 0, @-8
+F01731  CA 7D                      837          BLT s165
+F01733  54 15 7A                   838          MOVB R2, @-6
+F01736  94 40 66                   839          MOVB -26(R0), R2
+F01739                             840  s166:
+F01739  1C A8 78                   841          CMPQB 0, @-8
+F0173C  CA 7D                      842          BLT s166
+F0173E  54 15 7A                   843          MOVB R2, @-6
+F01741  94 40 67                   844          MOVB -25(R0), R2
+F01744                             845  s167:
+F01744  1C A8 78                   846          CMPQB 0, @-8
+F01747  CA 7D                      847          BLT s167
+F01749  54 15 7A                   848          MOVB R2, @-6
+F0174C  94 40 68                   849          MOVB -24(R0), R2
+F0174F                             850  s168:
+F0174F  1C A8 78                   851          CMPQB 0, @-8
+F01752  CA 7D                      852          BLT s168
+F01754  54 15 7A                   853          MOVB R2, @-6
+F01757  94 40 69                   854          MOVB -23(R0), R2
+F0175A                             855  s169:
+F0175A  1C A8 78                   856          CMPQB 0, @-8
+F0175D  CA 7D                      857          BLT s169
+F0175F  54 15 7A                   858          MOVB R2, @-6
+F01762  94 40 6A                   859          MOVB -22(R0), R2
+F01765                             860  s170:
+F01765  1C A8 78                   861          CMPQB 0, @-8
+F01768  CA 7D                      862          BLT s170
+F0176A  54 15 7A                   863          MOVB R2, @-6
+F0176D  94 40 6B                   864          MOVB -21(R0), R2
+F01770                             865  s171:
+F01770  1C A8 78                   866          CMPQB 0, @-8
+F01773  CA 7D                      867          BLT s171
+F01775  54 15 7A                   868          MOVB R2, @-6
+F01778  94 40 6C                   869          MOVB -20(R0), R2
+F0177B                             870  s172:
+F0177B  1C A8 78                   871          CMPQB 0, @-8
+F0177E  CA 7D                      872          BLT s172
+F01780  54 15 7A                   873          MOVB R2, @-6
+F01783  94 40 6D                   874          MOVB -19(R0), R2
+F01786                             875  s173:
+F01786  1C A8 78                   876          CMPQB 0, @-8
+F01789  CA 7D                      877          BLT s173
+F0178B  54 15 7A                   878          MOVB R2, @-6
+F0178E  94 40 6E                   879          MOVB -18(R0), R2
+F01791                             880  s174:
+F01791  1C A8 78                   881          CMPQB 0, @-8
+F01794  CA 7D                      882          BLT s174
+F01796  54 15 7A                   883          MOVB R2, @-6
+F01799  94 40 6F                   884          MOVB -17(R0), R2
+F0179C                             885  s175:
+F0179C  1C A8 78                   886          CMPQB 0, @-8
+F0179F  CA 7D                      887          BLT s175
+F017A1  54 15 7A                   888          MOVB R2, @-6
+F017A4  94 40 70                   889          MOVB -16(R0), R2
+F017A7                             890  s176:
+F017A7  1C A8 78                   891          CMPQB 0, @-8
+F017AA  CA 7D                      892          BLT s176
+F017AC  54 15 7A                   893          MOVB R2, @-6
+F017AF  94 40 71                   894          MOVB -15(R0), R2
+F017B2                             895  s177:
+F017B2  1C A8 78                   896          CMPQB 0, @-8
+F017B5  CA 7D                      897          BLT s177
+F017B7  54 15 7A                   898          MOVB R2, @-6
+F017BA  94 40 72                   899          MOVB -14(R0), R2
+F017BD                             900  s178:
+F017BD  1C A8 78                   901          CMPQB 0, @-8
+F017C0  CA 7D                      902          BLT s178
+F017C2  54 15 7A                   903          MOVB R2, @-6
+F017C5  94 40 73                   904          MOVB -13(R0), R2
+F017C8                             905  s179:
+F017C8  1C A8 78                   906          CMPQB 0, @-8
+F017CB  CA 7D                      907          BLT s179
+F017CD  54 15 7A                   908          MOVB R2, @-6
+F017D0  94 40 74                   909          MOVB -12(R0), R2
+F017D3                             910  s180:
+F017D3  1C A8 78                   911          CMPQB 0, @-8
+F017D6  CA 7D                      912          BLT s180
+F017D8  54 15 7A                   913          MOVB R2, @-6
+F017DB  94 40 75                   914          MOVB -11(R0), R2
+F017DE                             915  s181:
+F017DE  1C A8 78                   916          CMPQB 0, @-8
+F017E1  CA 7D                      917          BLT s181
+F017E3  54 15 7A                   918          MOVB R2, @-6
+F017E6  94 40 76                   919          MOVB -10(R0), R2
+F017E9                             920  s182:
+F017E9  1C A8 78                   921          CMPQB 0, @-8
+F017EC  CA 7D                      922          BLT s182
+F017EE  54 15 7A                   923          MOVB R2, @-6
+F017F1  94 40 77                   924          MOVB -9(R0), R2
+F017F4                             925  s183:
+F017F4  1C A8 78                   926          CMPQB 0, @-8
+F017F7  CA 7D                      927          BLT s183
+F017F9  54 15 7A                   928          MOVB R2, @-6
+F017FC  94 40 78                   929          MOVB -8(R0), R2
+F017FF                             930  s184:
+F017FF  1C A8 78                   931          CMPQB 0, @-8
+F01802  CA 7D                      932          BLT s184
+F01804  54 15 7A                   933          MOVB R2, @-6
+F01807  94 40 79                   934          MOVB -7(R0), R2
+F0180A                             935  s185:
+F0180A  1C A8 78                   936          CMPQB 0, @-8
+F0180D  CA 7D                      937          BLT s185
+F0180F  54 15 7A                   938          MOVB R2, @-6
+F01812  94 40 7A                   939          MOVB -6(R0), R2
+F01815                             940  s186:
+F01815  1C A8 78                   941          CMPQB 0, @-8
+F01818  CA 7D                      942          BLT s186
+F0181A  54 15 7A                   943          MOVB R2, @-6
+F0181D  94 40 7B                   944          MOVB -5(R0), R2
+F01820                             945  s187:
+F01820  1C A8 78                   946          CMPQB 0, @-8
+F01823  CA 7D                      947          BLT s187
+F01825  54 15 7A                   948          MOVB R2, @-6
+F01828  94 40 7C                   949          MOVB -4(R0), R2
+F0182B                             950  s188:
+F0182B  1C A8 78                   951          CMPQB 0, @-8
+F0182E  CA 7D                      952          BLT s188
+F01830  54 15 7A                   953          MOVB R2, @-6
+F01833  94 40 7D                   954          MOVB -3(R0), R2
+F01836                             955  s189:
+F01836  1C A8 78                   956          CMPQB 0, @-8
+F01839  CA 7D                      957          BLT s189
+F0183B  54 15 7A                   958          MOVB R2, @-6
+F0183E  94 40 7E                   959          MOVB -2(R0), R2
+F01841                             960  s190:
+F01841  1C A8 78                   961          CMPQB 0, @-8
+F01844  CA 7D                      962          BLT s190
+F01846  54 15 7A                   963          MOVB R2, @-6
+F01849  94 40 7F                   964          MOVB -1(R0), R2
+F0184C                             965  s191:
+F0184C  1C A8 78                   966          CMPQB 0, @-8
+F0184F  CA 7D                      967          BLT s191
+F01851  54 15 7A                   968          MOVB R2, @-6
+F01854  94 40 00                   969          MOVB 0(R0), R2
+F01857                             970  s192:
+F01857  1C A8 78                   971          CMPQB 0, @-8
+F0185A  CA 7D                      972          BLT s192
+F0185C  54 15 7A                   973          MOVB R2, @-6
+F0185F  94 40 01                   974          MOVB 1(R0), R2
+F01862                             975  s193:
+F01862  1C A8 78                   976          CMPQB 0, @-8
+F01865  CA 7D                      977          BLT s193
+F01867  54 15 7A                   978          MOVB R2, @-6
+F0186A  94 40 02                   979          MOVB 2(R0), R2
+F0186D                             980  s194:
+F0186D  1C A8 78                   981          CMPQB 0, @-8
+F01870  CA 7D                      982          BLT s194
+F01872  54 15 7A                   983          MOVB R2, @-6
+F01875  94 40 03                   984          MOVB 3(R0), R2
+F01878                             985  s195:
+F01878  1C A8 78                   986          CMPQB 0, @-8
+F0187B  CA 7D                      987          BLT s195
+F0187D  54 15 7A                   988          MOVB R2, @-6
+F01880  94 40 04                   989          MOVB 4(R0), R2
+F01883                             990  s196:
+F01883  1C A8 78                   991          CMPQB 0, @-8
+F01886  CA 7D                      992          BLT s196
+F01888  54 15 7A                   993          MOVB R2, @-6
+F0188B  94 40 05                   994          MOVB 5(R0), R2
+F0188E                             995  s197:
+F0188E  1C A8 78                   996          CMPQB 0, @-8
+F01891  CA 7D                      997          BLT s197
+F01893  54 15 7A                   998          MOVB R2, @-6
+F01896  94 40 06                   999          MOVB 6(R0), R2
+F01899                            1000  s198:
+F01899  1C A8 78                  1001          CMPQB 0, @-8
+F0189C  CA 7D                     1002          BLT s198
+F0189E  54 15 7A                  1003          MOVB R2, @-6
+F018A1  94 40 07                  1004          MOVB 7(R0), R2
+F018A4                            1005  s199:
+F018A4  1C A8 78                  1006          CMPQB 0, @-8
+F018A7  CA 7D                     1007          BLT s199
+F018A9  54 15 7A                  1008          MOVB R2, @-6
+F018AC  94 40 08                  1009          MOVB 8(R0), R2
+F018AF                            1010  s200:
+F018AF  1C A8 78                  1011          CMPQB 0, @-8
+F018B2  CA 7D                     1012          BLT s200
+F018B4  54 15 7A                  1013          MOVB R2, @-6
+F018B7  94 40 09                  1014          MOVB 9(R0), R2
+F018BA                            1015  s201:
+F018BA  1C A8 78                  1016          CMPQB 0, @-8
+F018BD  CA 7D                     1017          BLT s201
+F018BF  54 15 7A                  1018          MOVB R2, @-6
+F018C2  94 40 0A                  1019          MOVB 10(R0), R2
+F018C5                            1020  s202:
+F018C5  1C A8 78                  1021          CMPQB 0, @-8
+F018C8  CA 7D                     1022          BLT s202
+F018CA  54 15 7A                  1023          MOVB R2, @-6
+F018CD  94 40 0B                  1024          MOVB 11(R0), R2
+F018D0                            1025  s203:
+F018D0  1C A8 78                  1026          CMPQB 0, @-8
+F018D3  CA 7D                     1027          BLT s203
+F018D5  54 15 7A                  1028          MOVB R2, @-6
+F018D8  94 40 0C                  1029          MOVB 12(R0), R2
+F018DB                            1030  s204:
+F018DB  1C A8 78                  1031          CMPQB 0, @-8
+F018DE  CA 7D                     1032          BLT s204
+F018E0  54 15 7A                  1033          MOVB R2, @-6
+F018E3  94 40 0D                  1034          MOVB 13(R0), R2
+F018E6                            1035  s205:
+F018E6  1C A8 78                  1036          CMPQB 0, @-8
+F018E9  CA 7D                     1037          BLT s205
+F018EB  54 15 7A                  1038          MOVB R2, @-6
+F018EE  94 40 0E                  1039          MOVB 14(R0), R2
+F018F1                            1040  s206:
+F018F1  1C A8 78                  1041          CMPQB 0, @-8
+F018F4  CA 7D                     1042          BLT s206
+F018F6  54 15 7A                  1043          MOVB R2, @-6
+F018F9  94 40 0F                  1044          MOVB 15(R0), R2
+F018FC                            1045  s207:
+F018FC  1C A8 78                  1046          CMPQB 0, @-8
+F018FF  CA 7D                     1047          BLT s207
+F01901  54 15 7A                  1048          MOVB R2, @-6
+F01904  94 40 10                  1049          MOVB 16(R0), R2
+F01907                            1050  s208:
+F01907  1C A8 78                  1051          CMPQB 0, @-8
+F0190A  CA 7D                     1052          BLT s208
+F0190C  54 15 7A                  1053          MOVB R2, @-6
+F0190F  94 40 11                  1054          MOVB 17(R0), R2
+F01912                            1055  s209:
+F01912  1C A8 78                  1056          CMPQB 0, @-8
+F01915  CA 7D                     1057          BLT s209
+F01917  54 15 7A                  1058          MOVB R2, @-6
+F0191A  94 40 12                  1059          MOVB 18(R0), R2
+F0191D                            1060  s210:
+F0191D  1C A8 78                  1061          CMPQB 0, @-8
+F01920  CA 7D                     1062          BLT s210
+F01922  54 15 7A                  1063          MOVB R2, @-6
+F01925  94 40 13                  1064          MOVB 19(R0), R2
+F01928                            1065  s211:
+F01928  1C A8 78                  1066          CMPQB 0, @-8
+F0192B  CA 7D                     1067          BLT s211
+F0192D  54 15 7A                  1068          MOVB R2, @-6
+F01930  94 40 14                  1069          MOVB 20(R0), R2
+F01933                            1070  s212:
+F01933  1C A8 78                  1071          CMPQB 0, @-8
+F01936  CA 7D                     1072          BLT s212
+F01938  54 15 7A                  1073          MOVB R2, @-6
+F0193B  94 40 15                  1074          MOVB 21(R0), R2
+F0193E                            1075  s213:
+F0193E  1C A8 78                  1076          CMPQB 0, @-8
+F01941  CA 7D                     1077          BLT s213
+F01943  54 15 7A                  1078          MOVB R2, @-6
+F01946  94 40 16                  1079          MOVB 22(R0), R2
+F01949                            1080  s214:
+F01949  1C A8 78                  1081          CMPQB 0, @-8
+F0194C  CA 7D                     1082          BLT s214
+F0194E  54 15 7A                  1083          MOVB R2, @-6
+F01951  94 40 17                  1084          MOVB 23(R0), R2
+F01954                            1085  s215:
+F01954  1C A8 78                  1086          CMPQB 0, @-8
+F01957  CA 7D                     1087          BLT s215
+F01959  54 15 7A                  1088          MOVB R2, @-6
+F0195C  94 40 18                  1089          MOVB 24(R0), R2
+F0195F                            1090  s216:
+F0195F  1C A8 78                  1091          CMPQB 0, @-8
+F01962  CA 7D                     1092          BLT s216
+F01964  54 15 7A                  1093          MOVB R2, @-6
+F01967  94 40 19                  1094          MOVB 25(R0), R2
+F0196A                            1095  s217:
+F0196A  1C A8 78                  1096          CMPQB 0, @-8
+F0196D  CA 7D                     1097          BLT s217
+F0196F  54 15 7A                  1098          MOVB R2, @-6
+F01972  94 40 1A                  1099          MOVB 26(R0), R2
+F01975                            1100  s218:
+F01975  1C A8 78                  1101          CMPQB 0, @-8
+F01978  CA 7D                     1102          BLT s218
+F0197A  54 15 7A                  1103          MOVB R2, @-6
+F0197D  94 40 1B                  1104          MOVB 27(R0), R2
+F01980                            1105  s219:
+F01980  1C A8 78                  1106          CMPQB 0, @-8
+F01983  CA 7D                     1107          BLT s219
+F01985  54 15 7A                  1108          MOVB R2, @-6
+F01988  94 40 1C                  1109          MOVB 28(R0), R2
+F0198B                            1110  s220:
+F0198B  1C A8 78                  1111          CMPQB 0, @-8
+F0198E  CA 7D                     1112          BLT s220
+F01990  54 15 7A                  1113          MOVB R2, @-6
+F01993  94 40 1D                  1114          MOVB 29(R0), R2
+F01996                            1115  s221:
+F01996  1C A8 78                  1116          CMPQB 0, @-8
+F01999  CA 7D                     1117          BLT s221
+F0199B  54 15 7A                  1118          MOVB R2, @-6
+F0199E  94 40 1E                  1119          MOVB 30(R0), R2
+F019A1                            1120  s222:
+F019A1  1C A8 78                  1121          CMPQB 0, @-8
+F019A4  CA 7D                     1122          BLT s222
+F019A6  54 15 7A                  1123          MOVB R2, @-6
+F019A9  94 40 1F                  1124          MOVB 31(R0), R2
+F019AC                            1125  s223:
+F019AC  1C A8 78                  1126          CMPQB 0, @-8
+F019AF  CA 7D                     1127          BLT s223
+F019B1  54 15 7A                  1128          MOVB R2, @-6
+F019B4  94 40 20                  1129          MOVB 32(R0), R2
+F019B7                            1130  s224:
+F019B7  1C A8 78                  1131          CMPQB 0, @-8
+F019BA  CA 7D                     1132          BLT s224
+F019BC  54 15 7A                  1133          MOVB R2, @-6
+F019BF  94 40 21                  1134          MOVB 33(R0), R2
+F019C2                            1135  s225:
+F019C2  1C A8 78                  1136          CMPQB 0, @-8
+F019C5  CA 7D                     1137          BLT s225
+F019C7  54 15 7A                  1138          MOVB R2, @-6
+F019CA  94 40 22                  1139          MOVB 34(R0), R2
+F019CD                            1140  s226:
+F019CD  1C A8 78                  1141          CMPQB 0, @-8
+F019D0  CA 7D                     1142          BLT s226
+F019D2  54 15 7A                  1143          MOVB R2, @-6
+F019D5  94 40 23                  1144          MOVB 35(R0), R2
+F019D8                            1145  s227:
+F019D8  1C A8 78                  1146          CMPQB 0, @-8
+F019DB  CA 7D                     1147          BLT s227
+F019DD  54 15 7A                  1148          MOVB R2, @-6
+F019E0  94 40 24                  1149          MOVB 36(R0), R2
+F019E3                            1150  s228:
+F019E3  1C A8 78                  1151          CMPQB 0, @-8
+F019E6  CA 7D                     1152          BLT s228
+F019E8  54 15 7A                  1153          MOVB R2, @-6
+F019EB  94 40 25                  1154          MOVB 37(R0), R2
+F019EE                            1155  s229:
+F019EE  1C A8 78                  1156          CMPQB 0, @-8
+F019F1  CA 7D                     1157          BLT s229
+F019F3  54 15 7A                  1158          MOVB R2, @-6
+F019F6  94 40 26                  1159          MOVB 38(R0), R2
+F019F9                            1160  s230:
+F019F9  1C A8 78                  1161          CMPQB 0, @-8
+F019FC  CA 7D                     1162          BLT s230
+F019FE  54 15 7A                  1163          MOVB R2, @-6
+F01A01  94 40 27                  1164          MOVB 39(R0), R2
+F01A04                            1165  s231:
+F01A04  1C A8 78                  1166          CMPQB 0, @-8
+F01A07  CA 7D                     1167          BLT s231
+F01A09  54 15 7A                  1168          MOVB R2, @-6
+F01A0C  94 40 28                  1169          MOVB 40(R0), R2
+F01A0F                            1170  s232:
+F01A0F  1C A8 78                  1171          CMPQB 0, @-8
+F01A12  CA 7D                     1172          BLT s232
+F01A14  54 15 7A                  1173          MOVB R2, @-6
+F01A17  94 40 29                  1174          MOVB 41(R0), R2
+F01A1A                            1175  s233:
+F01A1A  1C A8 78                  1176          CMPQB 0, @-8
+F01A1D  CA 7D                     1177          BLT s233
+F01A1F  54 15 7A                  1178          MOVB R2, @-6
+F01A22  94 40 2A                  1179          MOVB 42(R0), R2
+F01A25                            1180  s234:
+F01A25  1C A8 78                  1181          CMPQB 0, @-8
+F01A28  CA 7D                     1182          BLT s234
+F01A2A  54 15 7A                  1183          MOVB R2, @-6
+F01A2D  94 40 2B                  1184          MOVB 43(R0), R2
+F01A30                            1185  s235:
+F01A30  1C A8 78                  1186          CMPQB 0, @-8
+F01A33  CA 7D                     1187          BLT s235
+F01A35  54 15 7A                  1188          MOVB R2, @-6
+F01A38  94 40 2C                  1189          MOVB 44(R0), R2
+F01A3B                            1190  s236:
+F01A3B  1C A8 78                  1191          CMPQB 0, @-8
+F01A3E  CA 7D                     1192          BLT s236
+F01A40  54 15 7A                  1193          MOVB R2, @-6
+F01A43  94 40 2D                  1194          MOVB 45(R0), R2
+F01A46                            1195  s237:
+F01A46  1C A8 78                  1196          CMPQB 0, @-8
+F01A49  CA 7D                     1197          BLT s237
+F01A4B  54 15 7A                  1198          MOVB R2, @-6
+F01A4E  94 40 2E                  1199          MOVB 46(R0), R2
+F01A51                            1200  s238:
+F01A51  1C A8 78                  1201          CMPQB 0, @-8
+F01A54  CA 7D                     1202          BLT s238
+F01A56  54 15 7A                  1203          MOVB R2, @-6
+F01A59  94 40 2F                  1204          MOVB 47(R0), R2
+F01A5C                            1205  s239:
+F01A5C  1C A8 78                  1206          CMPQB 0, @-8
+F01A5F  CA 7D                     1207          BLT s239
+F01A61  54 15 7A                  1208          MOVB R2, @-6
+F01A64  94 40 30                  1209          MOVB 48(R0), R2
+F01A67                            1210  s240:
+F01A67  1C A8 78                  1211          CMPQB 0, @-8
+F01A6A  CA 7D                     1212          BLT s240
+F01A6C  54 15 7A                  1213          MOVB R2, @-6
+F01A6F  94 40 31                  1214          MOVB 49(R0), R2
+F01A72                            1215  s241:
+F01A72  1C A8 78                  1216          CMPQB 0, @-8
+F01A75  CA 7D                     1217          BLT s241
+F01A77  54 15 7A                  1218          MOVB R2, @-6
+F01A7A  94 40 32                  1219          MOVB 50(R0), R2
+F01A7D                            1220  s242:
+F01A7D  1C A8 78                  1221          CMPQB 0, @-8
+F01A80  CA 7D                     1222          BLT s242
+F01A82  54 15 7A                  1223          MOVB R2, @-6
+F01A85  94 40 33                  1224          MOVB 51(R0), R2
+F01A88                            1225  s243:
+F01A88  1C A8 78                  1226          CMPQB 0, @-8
+F01A8B  CA 7D                     1227          BLT s243
+F01A8D  54 15 7A                  1228          MOVB R2, @-6
+F01A90  94 40 34                  1229          MOVB 52(R0), R2
+F01A93                            1230  s244:
+F01A93  1C A8 78                  1231          CMPQB 0, @-8
+F01A96  CA 7D                     1232          BLT s244
+F01A98  54 15 7A                  1233          MOVB R2, @-6
+F01A9B  94 40 35                  1234          MOVB 53(R0), R2
+F01A9E                            1235  s245:
+F01A9E  1C A8 78                  1236          CMPQB 0, @-8
+F01AA1  CA 7D                     1237          BLT s245
+F01AA3  54 15 7A                  1238          MOVB R2, @-6
+F01AA6  94 40 36                  1239          MOVB 54(R0), R2
+F01AA9                            1240  s246:
+F01AA9  1C A8 78                  1241          CMPQB 0, @-8
+F01AAC  CA 7D                     1242          BLT s246
+F01AAE  54 15 7A                  1243          MOVB R2, @-6
+F01AB1  94 40 37                  1244          MOVB 55(R0), R2
+F01AB4                            1245  s247:
+F01AB4  1C A8 78                  1246          CMPQB 0, @-8
+F01AB7  CA 7D                     1247          BLT s247
+F01AB9  54 15 7A                  1248          MOVB R2, @-6
+F01ABC  94 40 38                  1249          MOVB 56(R0), R2
+F01ABF                            1250  s248:
+F01ABF  1C A8 78                  1251          CMPQB 0, @-8
+F01AC2  CA 7D                     1252          BLT s248
+F01AC4  54 15 7A                  1253          MOVB R2, @-6
+F01AC7  94 40 39                  1254          MOVB 57(R0), R2
+F01ACA                            1255  s249:
+F01ACA  1C A8 78                  1256          CMPQB 0, @-8
+F01ACD  CA 7D                     1257          BLT s249
+F01ACF  54 15 7A                  1258          MOVB R2, @-6
+F01AD2  94 40 3A                  1259          MOVB 58(R0), R2
+F01AD5                            1260  s250:
+F01AD5  1C A8 78                  1261          CMPQB 0, @-8
+F01AD8  CA 7D                     1262          BLT s250
+F01ADA  54 15 7A                  1263          MOVB R2, @-6
+F01ADD  94 40 3B                  1264          MOVB 59(R0), R2
+F01AE0                            1265  s251:
+F01AE0  1C A8 78                  1266          CMPQB 0, @-8
+F01AE3  CA 7D                     1267          BLT s251
+F01AE5  54 15 7A                  1268          MOVB R2, @-6
+F01AE8  94 40 3C                  1269          MOVB 60(R0), R2
+F01AEB                            1270  s252:
+F01AEB  1C A8 78                  1271          CMPQB 0, @-8
+F01AEE  CA 7D                     1272          BLT s252
+F01AF0  54 15 7A                  1273          MOVB R2, @-6
+F01AF3  94 40 3D                  1274          MOVB 61(R0), R2
+F01AF6                            1275  s253:
+F01AF6  1C A8 78                  1276          CMPQB 0, @-8
+F01AF9  CA 7D                     1277          BLT s253
+F01AFB  54 15 7A                  1278          MOVB R2, @-6
+F01AFE  94 40 3E                  1279          MOVB 62(R0), R2
+F01B01                            1280  s254:
+F01B01  1C A8 78                  1281          CMPQB 0, @-8
+F01B04  CA 7D                     1282          BLT s254
+F01B06  54 15 7A                  1283          MOVB R2, @-6
+F01B09  94 40 3F                  1284          MOVB 63(R0), R2
+F01B0C                            1285  s255:
+F01B0C  1C A8 78                  1286          CMPQB 0, @-8
+F01B0F  CA 7D                     1287          BLT s255
+F01B11  54 15 7A                  1288          MOVB R2, @-6
+F01B14  D7 B8                     1289          MOVD TOS, R3
+F01B16  97 B8                     1290          MOVD TOS, R2
+F01B18  7F AA C0 F0 05 20         1291          JUMP @H'F00520
+F01B1E  9C 00                     1293  load1:  CMPQB 1, R0
+F01B20  0A 3B                     1294          BEQ l1go
+F01B22  1C 00                     1295          CMPQB 0, R0
+F01B24  0A 08                     1296          BEQ l0go
+F01B26  7F AA C0 F0 05 6D         1297          JUMP @H'F0056D
+F01B2C  57 A8 30                  1298  l0go:   MOVD @H'30, R1
+F01B2F  67 DD 10 38               1299          ADDR l0nmi, @H'38
+F01B33  AF 04                     1300          SPRD SP, R0
+F01B35  1C A8 7C                  1301  l0sync: CMPQB 0, @-4
+F01B38  7A 7D                     1302          BLE l0sync
+F01B3A  1C A8 7E                  1303          CMPQB 0, @-2
+F01B3D  EA 0B                     1304          BR l0wait
+F01B3F  54 4D 00 7A               1305  l0nmi:  MOVB 0(R1), @-6
+F01B43  8F 08                     1306          ADDQD 1, R1
+F01B45  7C A5 F8                  1307          ADJSPB -8
+F01B48  1C A8 7C                  1308  l0wait: CMPQB 0, @-4
+F01B4B  6A 07                     1309          BGT l0end
+F01B4D  1C A8 70                  1310          CMPQB 0, @-16
+F01B50  7A 78                     1311          BLE l0wait
+F01B52  67 AD C0 F0 05 7C 38      1312  l0end:  ADDR @H'F0057C, @H'38
+F01B59  EA 2F                     1313          BR lend
+F01B5B  57 A8 30                  1314  l1go:   MOVD @H'30, R1
+F01B5E  67 DD 10 38               1315          ADDR l1nmi, @H'38
+F01B62  AF 04                     1316          SPRD SP, R0
+F01B64  1C A8 7C                  1317  l1sync: CMPQB 0, @-4
+F01B67  7A 7D                     1318          BLE l1sync
+F01B69  1C A8 7E                  1319          CMPQB 0, @-2
+F01B6C  EA 0B                     1320          BR l1wait
+F01B6E  54 AA 7A 00               1321  l1nmi:  MOVB @-6, 0(R1)
+F01B72  8F 08                     1322          ADDQD 1, R1
+F01B74  7C A5 F8                  1323          ADJSPB -8
+F01B77  1C A8 7C                  1324  l1wait: CMPQB 0, @-4
+F01B7A  6A 07                     1325          BGT l1end
+F01B7C  1C A8 70                  1326          CMPQB 0, @-16
+F01B7F  7A 78                     1327          BLE l1wait
+F01B81  67 AD C0 F0 05 86 38      1328  l1end:  ADDR @H'F00586, @H'38
+F01B88  57 0D 30                  1329  lend:   MOVD R1, @H'30
+F01B8B  ED A7 00 20               1330          LPRW MOD, H'20
+F01B8F  6F AD 20                  1331          LPRD SB, @H'20
+F01B92  EF 04                     1332          LPRD SP, R0
+F01B94  7F AA C0 F0 05 75         1333          JUMP @H'F00575
+
+; symbols
+;   l0end                    H'F01B52  address
+;   l0go                     H'F01B2C  address
+;   l0nmi                    H'F01B3F  address
+;   l0sync                   H'F01B35  address
+;   l0wait                   H'F01B48  address
+;   l1end                    H'F01B81  address
+;   l1go                     H'F01B5B  address
+;   l1nmi                    H'F01B6E  address
+;   l1sync                   H'F01B64  address
+;   l1wait                   H'F01B77  address
+;   lend                     H'F01B88  address
+;   load1                    H'F01B1E  address
+;   s0                       H'F01017  address
+;   s1                       H'F01022  address
+;   s10                      H'F01085  address
+;   s100                     H'F01463  address
+;   s101                     H'F0146E  address
+;   s102                     H'F01479  address
+;   s103                     H'F01484  address
+;   s104                     H'F0148F  address
+;   s105                     H'F0149A  address
+;   s106                     H'F014A5  address
+;   s107                     H'F014B0  address
+;   s108                     H'F014BB  address
+;   s109                     H'F014C6  address
+;   s11                      H'F01090  address
+;   s110                     H'F014D1  address
+;   s111                     H'F014DC  address
+;   s112                     H'F014E7  address
+;   s113                     H'F014F2  address
+;   s114                     H'F014FD  address
+;   s115                     H'F01508  address
+;   s116                     H'F01513  address
+;   s117                     H'F0151E  address
+;   s118                     H'F01529  address
+;   s119                     H'F01534  address
+;   s12                      H'F0109B  address
+;   s120                     H'F0153F  address
+;   s121                     H'F0154A  address
+;   s122                     H'F01555  address
+;   s123                     H'F01560  address
+;   s124                     H'F0156B  address
+;   s125                     H'F01576  address
+;   s126                     H'F01581  address
+;   s127                     H'F0158C  address
+;   s128                     H'F01597  address
+;   s129                     H'F015A2  address
+;   s13                      H'F010A6  address
+;   s130                     H'F015AD  address
+;   s131                     H'F015B8  address
+;   s132                     H'F015C3  address
+;   s133                     H'F015CE  address
+;   s134                     H'F015D9  address
+;   s135                     H'F015E4  address
+;   s136                     H'F015EF  address
+;   s137                     H'F015FA  address
+;   s138                     H'F01605  address
+;   s139                     H'F01610  address
+;   s14                      H'F010B1  address
+;   s140                     H'F0161B  address
+;   s141                     H'F01626  address
+;   s142                     H'F01631  address
+;   s143                     H'F0163C  address
+;   s144                     H'F01647  address
+;   s145                     H'F01652  address
+;   s146                     H'F0165D  address
+;   s147                     H'F01668  address
+;   s148                     H'F01673  address
+;   s149                     H'F0167E  address
+;   s15                      H'F010BC  address
+;   s150                     H'F01689  address
+;   s151                     H'F01694  address
+;   s152                     H'F0169F  address
+;   s153                     H'F016AA  address
+;   s154                     H'F016B5  address
+;   s155                     H'F016C0  address
+;   s156                     H'F016CB  address
+;   s157                     H'F016D6  address
+;   s158                     H'F016E1  address
+;   s159                     H'F016EC  address
+;   s16                      H'F010C7  address
+;   s160                     H'F016F7  address
+;   s161                     H'F01702  address
+;   s162                     H'F0170D  address
+;   s163                     H'F01718  address
+;   s164                     H'F01723  address
+;   s165                     H'F0172E  address
+;   s166                     H'F01739  address
+;   s167                     H'F01744  address
+;   s168                     H'F0174F  address
+;   s169                     H'F0175A  address
+;   s17                      H'F010D2  address
+;   s170                     H'F01765  address
+;   s171                     H'F01770  address
+;   s172                     H'F0177B  address
+;   s173                     H'F01786  address
+;   s174                     H'F01791  address
+;   s175                     H'F0179C  address
+;   s176                     H'F017A7  address
+;   s177                     H'F017B2  address
+;   s178                     H'F017BD  address
+;   s179                     H'F017C8  address
+;   s18                      H'F010DD  address
+;   s180                     H'F017D3  address
+;   s181                     H'F017DE  address
+;   s182                     H'F017E9  address
+;   s183                     H'F017F4  address
+;   s184                     H'F017FF  address
+;   s185                     H'F0180A  address
+;   s186                     H'F01815  address
+;   s187                     H'F01820  address
+;   s188                     H'F0182B  address
+;   s189                     H'F01836  address
+;   s19                      H'F010E8  address
+;   s190                     H'F01841  address
+;   s191                     H'F0184C  address
+;   s192                     H'F01857  address
+;   s193                     H'F01862  address
+;   s194                     H'F0186D  address
+;   s195                     H'F01878  address
+;   s196                     H'F01883  address
+;   s197                     H'F0188E  address
+;   s198                     H'F01899  address
+;   s199                     H'F018A4  address
+;   s2                       H'F0102D  address
+;   s20                      H'F010F3  address
+;   s200                     H'F018AF  address
+;   s201                     H'F018BA  address
+;   s202                     H'F018C5  address
+;   s203                     H'F018D0  address
+;   s204                     H'F018DB  address
+;   s205                     H'F018E6  address
+;   s206                     H'F018F1  address
+;   s207                     H'F018FC  address
+;   s208                     H'F01907  address
+;   s209                     H'F01912  address
+;   s21                      H'F010FE  address
+;   s210                     H'F0191D  address
+;   s211                     H'F01928  address
+;   s212                     H'F01933  address
+;   s213                     H'F0193E  address
+;   s214                     H'F01949  address
+;   s215                     H'F01954  address
+;   s216                     H'F0195F  address
+;   s217                     H'F0196A  address
+;   s218                     H'F01975  address
+;   s219                     H'F01980  address
+;   s22                      H'F01109  address
+;   s220                     H'F0198B  address
+;   s221                     H'F01996  address
+;   s222                     H'F019A1  address
+;   s223                     H'F019AC  address
+;   s224                     H'F019B7  address
+;   s225                     H'F019C2  address
+;   s226                     H'F019CD  address
+;   s227                     H'F019D8  address
+;   s228                     H'F019E3  address
+;   s229                     H'F019EE  address
+;   s23                      H'F01114  address
+;   s230                     H'F019F9  address
+;   s231                     H'F01A04  address
+;   s232                     H'F01A0F  address
+;   s233                     H'F01A1A  address
+;   s234                     H'F01A25  address
+;   s235                     H'F01A30  address
+;   s236                     H'F01A3B  address
+;   s237                     H'F01A46  address
+;   s238                     H'F01A51  address
+;   s239                     H'F01A5C  address
+;   s24                      H'F0111F  address
+;   s240                     H'F01A67  address
+;   s241                     H'F01A72  address
+;   s242                     H'F01A7D  address
+;   s243                     H'F01A88  address
+;   s244                     H'F01A93  address
+;   s245                     H'F01A9E  address
+;   s246                     H'F01AA9  address
+;   s247                     H'F01AB4  address
+;   s248                     H'F01ABF  address
+;   s249                     H'F01ACA  address
+;   s25                      H'F0112A  address
+;   s250                     H'F01AD5  address
+;   s251                     H'F01AE0  address
+;   s252                     H'F01AEB  address
+;   s253                     H'F01AF6  address
+;   s254                     H'F01B01  address
+;   s255                     H'F01B0C  address
+;   s26                      H'F01135  address
+;   s27                      H'F01140  address
+;   s28                      H'F0114B  address
+;   s29                      H'F01156  address
+;   s3                       H'F01038  address
+;   s30                      H'F01161  address
+;   s31                      H'F0116C  address
+;   s32                      H'F01177  address
+;   s33                      H'F01182  address
+;   s34                      H'F0118D  address
+;   s35                      H'F01198  address
+;   s36                      H'F011A3  address
+;   s37                      H'F011AE  address
+;   s38                      H'F011B9  address
+;   s39                      H'F011C4  address
+;   s4                       H'F01043  address
+;   s40                      H'F011CF  address
+;   s41                      H'F011DA  address
+;   s42                      H'F011E5  address
+;   s43                      H'F011F0  address
+;   s44                      H'F011FB  address
+;   s45                      H'F01206  address
+;   s46                      H'F01211  address
+;   s47                      H'F0121C  address
+;   s48                      H'F01227  address
+;   s49                      H'F01232  address
+;   s5                       H'F0104E  address
+;   s50                      H'F0123D  address
+;   s51                      H'F01248  address
+;   s52                      H'F01253  address
+;   s53                      H'F0125E  address
+;   s54                      H'F01269  address
+;   s55                      H'F01274  address
+;   s56                      H'F0127F  address
+;   s57                      H'F0128A  address
+;   s58                      H'F01295  address
+;   s59                      H'F012A0  address
+;   s6                       H'F01059  address
+;   s60                      H'F012AB  address
+;   s61                      H'F012B6  address
+;   s62                      H'F012C1  address
+;   s63                      H'F012CC  address
+;   s64                      H'F012D7  address
+;   s65                      H'F012E2  address
+;   s66                      H'F012ED  address
+;   s67                      H'F012F8  address
+;   s68                      H'F01303  address
+;   s69                      H'F0130E  address
+;   s6sync                   H'F0100F  address
+;   s7                       H'F01064  address
+;   s70                      H'F01319  address
+;   s71                      H'F01324  address
+;   s72                      H'F0132F  address
+;   s73                      H'F0133A  address
+;   s74                      H'F01345  address
+;   s75                      H'F01350  address
+;   s76                      H'F0135B  address
+;   s77                      H'F01366  address
+;   s78                      H'F01371  address
+;   s79                      H'F0137C  address
+;   s8                       H'F0106F  address
+;   s80                      H'F01387  address
+;   s81                      H'F01392  address
+;   s82                      H'F0139D  address
+;   s83                      H'F013A8  address
+;   s84                      H'F013B3  address
+;   s85                      H'F013BE  address
+;   s86                      H'F013C9  address
+;   s87                      H'F013D4  address
+;   s88                      H'F013DF  address
+;   s89                      H'F013EA  address
+;   s9                       H'F0107A  address
+;   s90                      H'F013F5  address
+;   s91                      H'F01400  address
+;   s92                      H'F0140B  address
+;   s93                      H'F01416  address
+;   s94                      H'F01421  address
+;   s95                      H'F0142C  address
+;   s96                      H'F01437  address
+;   s97                      H'F01442  address
+;   s98                      H'F0144D  address
+;   s99                      H'F01458  address
+;   save6                    H'F01000  address

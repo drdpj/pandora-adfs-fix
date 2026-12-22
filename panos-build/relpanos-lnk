@@ -1,0 +1,7 @@
+-object
+SYSTEM-aof, Fields-aof, SYSTEMTYPE-aof, Storage-aof, TKCalls-aof, 
+String-aof, Debug-aof, TrapHandle-aof, Error-aof, BBC-aof, 
+DecodeArg-aof, Convert-aof, GlobalStri-aof, IO-aof, IOSupport-aof, 
+Random-aof, Store-aof, TimeAndDat-aof, Utils-aof, Program-aof, 
+Loader-aof, LinkTable-aof, Handler-aof, Command-aof, Versions-aof, 
+Panos-aof, m2linit-aof, SysDefer-aof, DirtyHandl-aof, File-aof
