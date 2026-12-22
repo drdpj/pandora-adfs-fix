@@ -76,6 +76,25 @@ Nine pieces written, then read back.
 | 2.03 | original | no | not reached |
 | 2.03 | patched | yes | identical |
 
+## Speed, with `speed_test.py`
+
+Emulated time in seconds, at 6 MHz. Every file was correct.
+
+| Task | Original, ADFS 1.40 | Patched, ADFS 1.30 | Speed-up | Patched, ADFS 1.40 |
+|---|---|---|---|---|
+| `*LOAD`, 123,603 bytes | 3.005 | 1.448 | **2.07** | 3.005 |
+| `*SAVE`, 123,603 bytes | 3.046 | 1.494 | **2.04** | 3.053 |
+| `*LOAD`, 255 bytes | 0.024 | 0.017 | 1.44 | 0.024 |
+| `*SAVE`, 255 bytes | 0.065 | 0.061 | 1.05 | 0.065 |
+| OSGBPB, 16 pieces of 4,096, written and read | 3.673 | 2.025 | 1.81 | 3.677 |
+| OSGBPB, 100 pieces of 77 | 3.701 | 3.318 | 1.12 | 3.724 |
+| OSGBPB, 100 pieces of 1 | 2.491 | 2.501 | 1.00 | 2.508 |
+| Panos, copy 161,868 bytes | 9.596 | 5.532 | **1.73** | 9.606 |
+| Panos, start | 13.702 | 11.264 | **1.22** | 13.702 |
+
+- The gain comes from ADFS 1.30 having no added delays. The patch alone does not make transfers faster: it makes ADFS 1.30 safe to use.
+- **Expect less from a real drive.** The emulated disc has no seek or rotation delay, and a real drive's sector interleave could change the result either way.
+
 ## Other clock speeds
 
 Made with `set_clock.py`, which changes only the 32016's clock. A counting loop on the 32016 confirmed each speed: 287,324 passes a second at 6 MHz, 383,099 at 8 and 478,873 at 10.

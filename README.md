@@ -14,6 +14,8 @@ Acorn's answer was ADFS 1.40, which adds delays to every hard disc transfer. Thi
 
 These are for Acorn's 6 MHz board. In emulation, a 32016 at 8 or 10 MHz keeps up without the patch.
 
+In emulation, large files load and save about twice as fast as with ADFS 1.40 and the original Pandora. [The timings](tests/RESULTS.md#speed-with-speed_testpy) leave out the drive's own delays, so expect less from a real one.
+
 ## The ROM
 
 | File | Size | Use |
@@ -34,6 +36,7 @@ In Beebium: `--tube-32016 rom=/full/path/to/pandora-2.00-adfsfix.rom`
 
 ## Also here
 
+- [Two-byte Tube transfers](experiments/two-byte-transfers/README.md), an experiment: how fast Pandora can go, and a faster version that falls just short of Acorn's rule at 6 MHz. The ROMs above do not include it.
 - [What language was Panos written in?](docs/panos-implementation-language.md) Modula-2, with a little assembler.
 - [Building Panos 0.12](docs/panos-build.md) from its 1984 source, with Acorn's own tools running in Beebium.
 

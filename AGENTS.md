@@ -36,6 +36,7 @@ python patch/build.py "$ORIG" out.rom
 | `python tests/gbpb_test.py 1.30 stock 4D` | The same with the original | `HUNG` |
 | `python tests/panos_test.py 1.30 $ROM` | Starts Panos 1.40 and copies a file | `started`, `identical` |
 | `python tests/panos_test.py 1.30 stock` | The same with the original | `DID NOT START` |
+| `python tests/speed_test.py 1.30 $ROM file 1E2D3` | Times a load and a save. Also `gbpb PIECE COUNT` and `panos` | See [RESULTS.md](tests/RESULTS.md); 1.30 or 1.40 only |
 | `python tests/margin.py $ORIG` | Tests variants with delays and moved code | See [RESULTS.md](tests/RESULTS.md) |
 
 - The first argument is the ADFS version, which also picks the machine: 1.30 and 1.40 a Model B+, 1.50 a Master with MOS 3.20, 2.03 a Master with MOS 3.50. Expect the same results from 1.50 and 2.03 as from 1.30, except that the original ROM's save on 1.50 may finish and leave a corrupt file.
@@ -43,7 +44,7 @@ python patch/build.py "$ORIG" out.rom
 - The last number is hexadecimal: a file size, or a piece size.
 - `tube_test.py` takes a random seed as an optional fourth argument.
 - Each test takes up to about two minutes. Five at once was fine on 12 processor threads. `margin.py` takes several minutes: name variants to run fewer.
-- The scripts report results as text. Only `panos_test.py` sets an exit status. Read the output.
+- The scripts report results as text. Only `panos_test.py` and `speed_test.py` set an exit status. Read the output.
 - Tests work on temporary discs, never on the clone's disc image.
 
 ## Other clock speeds
