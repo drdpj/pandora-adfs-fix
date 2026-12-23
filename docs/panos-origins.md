@@ -14,7 +14,7 @@
 
 ## How to read the references
 
-- **Disc4** to **Disc12** are the `.ADF` images in the `Modula-2` folder of a private archive of Panos software. It is not in this repository. Paths are those on the disc, and numbers after a colon are line numbers.
+- **Disc4** to **Disc12** are the `.ADF` images of the [Modula-2 discs on Graham Toal's site](https://gtoal.com/acorn/panos/Modula2/). Paths are those on the disc, and numbers after a colon are line numbers.
 - Disc4 holds the Panos 0.12 source.
 - **Toal archive** means <https://gtoal.com/acorn/panos/gtoal/>, files put online by Graham Toal, who worked at Acorn.
 

@@ -6,7 +6,7 @@ Panos is Acorn's operating system for the 32016 second processor and the Cambrid
 
 ## 1. The source code
 
-Location: `Modula-2/Disc4.ADF`, directory `$.Panos`, in a private archive of Panos software. It is not in this repository.
+Location: `Modula-2/Disc4.ADF`, directory `$.Panos`, one of the [Modula-2 discs on Graham Toal's site](https://gtoal.com/acorn/panos/Modula2/).
 
 The start-up module announces itself as `PANOS 32016 Version 0.12/02  (c) Acorn 1984`. Version strings in the files run into December 1984.
 

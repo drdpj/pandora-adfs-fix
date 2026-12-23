@@ -65,4 +65,4 @@ This makes a changed copy of Beebium's 32016 plugin and prints a measured speed,
 
 ## Not reproducible from here
 
-The Panos 0.12 build and the source study in `docs` used a private archive of Acorn's discs.
+The Panos 0.12 build and the source study in `docs` used Acorn's Modula-2 discs, which are on [Graham Toal's site](https://gtoal.com/acorn/panos/Modula2/), and a hard disc image that is not included here.

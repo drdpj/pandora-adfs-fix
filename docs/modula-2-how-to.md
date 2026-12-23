@@ -7,7 +7,7 @@ Every command here was run in the [Beebium](https://github.com/rob-smallshire/be
 ## What you need
 
 - Panos 1.40, working from a hard disc.
-- The compiler and its library, from Acorn's Modula-2 discs. **They are Acorn's, and are not in this repository.**
+- The compiler and its library, from [Acorn's Modula-2 discs on Graham Toal's site](https://gtoal.com/acorn/panos/Modula2/). Toal used to work at Acorn. The disc images there are identical to the ones used here.
 
 The commands below expect this layout on the hard disc:
 
@@ -19,7 +19,9 @@ The commands below expect this layout on the hard disc:
 | `$.M2.New.PanosLib` | The Modula-2 definitions of Panos's own procedures |
 | `$.HowTo` | Your programs |
 
-On Acorn's discs, `m2c` is on Disc 9, `m2l` on Disc 5 and both libraries on Disc 7. If your layout is different, change the paths in step 1.
+On those discs, `m2c` is on Disc 9, `m2l` on Disc 5 and both libraries on Disc 7. Disc 11 has an older `m2c` and `m2l`, which were not tested. Discs 9 and 11 hold all of one side and then all of the other, so if their files look scrambled, set your disc tool to read the sides in sequence (`acorndw --sides=sequential`).
+
+If your layout is different, change the paths in step 1.
 
 ## 1. Set up
 
