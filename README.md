@@ -39,6 +39,7 @@ In Beebium: `--tube-32016 rom=/full/path/to/pandora-2.00-adfsfix.rom`
 - [Two-byte Tube transfers](experiments/two-byte-transfers/README.md), an experiment: how fast Pandora can go, and a faster version that falls just short of Acorn's rule at 6 MHz. The ROMs above do not include it.
 - [What language was Panos written in?](docs/panos-implementation-language.md) Modula-2, with a little assembler.
 - [Where and how was Panos developed?](docs/panos-origins.md) What the source, Acorn's papers and former staff say about VAXes, Unix, VMS and TRIPOS.
+- [How to run Acorn's Modula-2 compiler](docs/modula-2-how-to.md): compile, link and run a program.
 - [Building Panos 0.12](docs/panos-build.md) from its 1984 source, with Acorn's own tools running in Beebium.
 
 ## Acknowledgements
