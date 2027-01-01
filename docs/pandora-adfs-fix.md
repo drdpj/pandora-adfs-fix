@@ -46,6 +46,8 @@ Only two instructions in the original code are changed. Both are branches to new
 | F00500 | the start of the type 6 loop | `BR` to `save6` |
 | F004EE | `BR` to the common ending | `BR` to `load1`, which handles types 0 and 1 and sends the other types to the common ending as before |
 
+The start-up banner says `V2.00f1` instead of `V2.00`, so that you can see which ROM is fitted. The two characters, at F00243, replace spaces that follow the version.
+
 The full source is [patch.s](../patch/patch.s), written by [build.py](../patch/build.py).
 
 ### Type 6: saving whole sectors

@@ -26,6 +26,8 @@ In emulation, large files load and save about twice as fast as with ADFS 1.40 an
 
 The split matches the images of Acorn's two chips in the Panos 1.4 Upgrade Kit.
 
+The start-up banner shows `Pandora 32000 V2.00f1`. Acorn's original shows `V2.00`.
+
 In Beebium: `--tube-32016 rom=/full/path/to/pandora-2.00-adfsfix.rom`
 
 ## Rebuilding and testing
